@@ -2,7 +2,7 @@
 
 Bản tiếng Việt có sẵn trong game là văn dịch máy, đọc khá khó. Dự án này dịch lại cột tiếng Việt từ bản gốc tiếng Trung, giữ từ Hán Việt ở những chỗ cần (tên chiêu, công pháp, môn phái) và cho thoại nghe ra lời người nói.
 
-Đang dịch dở: mới xong khoảng 3.500 dòng, phần lớn là tên người, vật phẩm, võ công. Thoại và cốt truyện sẽ dịch tiếp.
+Đang dịch dở: mới xong khoảng 7.600 dòng, phần lớn là tên người, vật phẩm, võ công. Thoại và cốt truyện sẽ dịch tiếp.
 
 ![Bộ cài](installer/shot_main.png)
 
