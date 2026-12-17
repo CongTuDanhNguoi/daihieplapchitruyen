@@ -1,0 +1,26 @@
+R                           20710 dong   382281 chu  luy ke 19%
+M                           16727 dong   318415 chu  luy ke 36%
+WorldmapBattle               3271 dong   194511 chu  luy ke 46%
+School                       3971 dong    76589 chu  luy ke 50%
+Role                         3550 dong    69344 chu  luy ke 54%
+NpcMumble                    1506 dong    58304 chu  luy ke 57%
+Story                        2232 dong    50804 chu  luy ke 60%
+DNJH                         2517 dong    46043 chu  luy ke 62%
+EJ                           2642 dong    43318 chu  luy ke 64%
+ItemInfo                     2634 dong    42276 chu  luy ke 66%
+BuffInfo                     2473 dong    41735 chu  luy ke 69%
+sto                          1441 dong    33886 chu  luy ke 70%
+DBZX                         1416 dong    23477 chu  luy ke 72%
+Fame                         1086 dong    23222 chu  luy ke 73%
+part                         1375 dong    23060 chu  luy ke 74%
+DNYJJ                        1240 dong    22872 chu  luy ke 75%
+                             1511 dong    21170 chu  luy ke 76%
+NpcHello                      848 dong    21068 chu  luy ke 77%
+NpcSight                      951 dong    18824 chu  luy ke 78%
+BattleFieldInfo              2202 dong    14607 chu  luy ke 79%
+BattleFieldFail              2148 dong    14472 chu  luy ke 80%
+Day                           720 dong    13311 chu  luy ke 81%
+BattleFieldWin               2148 dong    12937 chu  luy ke 81%
+JLM                           723 dong    12878 chu  luy ke 82%
+PLD                           742 dong    12618 chu  luy ke 83%
+nhom 763

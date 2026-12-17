@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+# Lay tu game hoac sinh ra khi build
+data/loc_goc.tsv
+data/ban_dich.tsv
+data/kho_request.jsonl
+data/lo/
+data/*.log
+data/agy_test.*
+installer/*.exe
+!installer/xdelta3.exe
+installer/vi.xdelta
+installer/app.ico
+installer/Ver.cs
