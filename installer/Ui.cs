@@ -296,7 +296,8 @@ class MainForm : Form
     Bitmap artCache, donateLayer;
     Image qr = Image.FromStream(Core.Res("qr.png"));
     Field field; StatusLine status;
-    Btn bBrowse, bMain, bUninst, bDonate, bMin, bClose, bCopy, bBack;
+    Btn bBrowse, bMain, bUninst, bDonate, bMin, bClose, bCopy, bBack, bNew;
+    const string REPO = "CongTuDanhNguoi/daihieplapchitruyen";
     Control[] mainCtl, donateCtl;
     readonly System.Windows.Forms.Timer anim = new System.Windows.Forms.Timer { Interval = 16 }, fadeTm = new System.Windows.Forms.Timer { Interval = 15 };
     bool busy, donate; float fade = 1f;
@@ -323,6 +324,9 @@ class MainForm : Form
         bClose = new Btn(Kind.TitleClose, G.Ico.Close, "", new Rectangle(W - S(52), S(10), S(40), S(32)));
         bClose.Click += (s, e) => Close();
 
+        bNew = new Btn(Kind.Secondary, G.Ico.Download, "", new Rectangle(S(196), S(10), S(210), S(32))) { Visible = false };
+        bNew.Click += (s, e) => { try { Process.Start(new ProcessStartInfo("https://github.com/" + REPO + "/releases/latest") { UseShellExecute = true }); } catch { } };
+
         field = new Field(new Rectangle(S(32), S(468), S(562), S(46)));
         field.Box.TextChanged += (s, e) => Refresh2();
         bBrowse = new Btn(Kind.Secondary, G.Ico.Folder, "Chọn", new Rectangle(S(604), S(468), S(124), S(46)));
@@ -344,7 +348,7 @@ class MainForm : Form
         mainCtl = new Control[] { field, bBrowse, status, bDonate, bUninst, bMain };
         donateCtl = new Control[] { bCopy, bBack };
         foreach (var c in donateCtl) c.Visible = false;
-        Controls.AddRange(new Control[] { bMin, bClose, field, bBrowse, status, bDonate, bUninst, bMain, bCopy, bBack });
+        Controls.AddRange(new Control[] { bMin, bClose, bNew, field, bBrowse, status, bDonate, bUninst, bMain, bCopy, bBack });
         AcceptButton = bMain;
         ActiveControl = bMain;
 
@@ -374,6 +378,40 @@ class MainForm : Form
         field.Box.Text = Core.FindGame();
         Refresh2();
         if (Dir.Length == 0) StartSearch();
+        CheckUpdate();
+    }
+
+    // Hoi GitHub ban Release moi nhat. Offline, loi mang hay bi gioi han luot goi thi im lang bo qua, khong bao loi.
+    void CheckUpdate()
+    {
+        new Thread(() =>
+        {
+            try
+            {
+                System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072; // TLS 1.2, .NET 4 chua bat san
+                var rq = (System.Net.HttpWebRequest)System.Net.WebRequest.Create("https://api.github.com/repos/" + REPO + "/releases/latest");
+                rq.UserAgent = "VietHoa-HeroAdventure"; rq.Timeout = 6000;
+                string json;
+                using (var r = rq.GetResponse()) using (var sr = new StreamReader(r.GetResponseStream())) json = sr.ReadToEnd();
+                var m = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
+                if (!m.Success || !Newer(m.Groups[1].Value, Ver.TAG)) return;
+                string tag = m.Groups[1].Value;
+                BeginInvoke((Action)(() => { bNew.Text = "Có bản mới " + tag; bNew.Visible = !donate; bNew.Invalidate(); }));
+            }
+            catch { }
+        }) { IsBackground = true }.Start();
+    }
+
+    // "v0.10" > "v0.9": so tung so, khong so chuoi
+    static bool Newer(string a, string b)
+    {
+        var x = Regex.Matches(a, "\\d+"); var y = Regex.Matches(b, "\\d+");
+        for (int i = 0; i < Math.Max(x.Count, y.Count); i++)
+        {
+            long p = i < x.Count ? long.Parse(x[i].Value) : 0, q = i < y.Count ? long.Parse(y[i].Value) : 0;
+            if (p != q) return p > q;
+        }
+        return false;
     }
 
     void StartSearch()
@@ -543,6 +581,7 @@ class MainForm : Form
         if (busy && on) return;
         donate = on;
         foreach (var c in mainCtl) c.Visible = !on;
+        bNew.Visible = !on && bNew.Text.Length > 0;
         foreach (var c in donateCtl) c.Visible = false;
         if (on)
         {

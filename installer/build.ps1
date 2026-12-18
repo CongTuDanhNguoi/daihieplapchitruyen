@@ -1,5 +1,6 @@
 ﻿# Build bo cai: dich.py xuat -> vao.py (bundle Viet) -> xdelta -> Ver.cs -> csc. Chay: powershell -File installer\build.ps1
-param([string]$Out = 'VietHoa_HeroAdventure.exe')
+# Doi $Tag cho dung ten Release khi phat hanh: bo cai so voi Release moi nhat tren GitHub de bao co ban moi
+param([string]$Out = 'VietHoa_HeroAdventure.exe', [string]$Tag = 'v0.2')
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $root = Split-Path $PSScriptRoot
@@ -17,7 +18,7 @@ $vi = "$env:TEMP\config_vi.bundle"
 $o = (Get-Item $goc).Length; $v = (Get-Item $vi).Length
 if ($o -eq $v) { throw 'Bundle Viet trung kich thuoc ban goc, bo cai khong phan biet duoc' }
 Remove-Item $vi
-"static class Ver { public const long ORIG = $o, VI = $v; public const string GAME = `"$GAME`"; }" | Set-Content -Encoding ascii Ver.cs
+"static class Ver { public const long ORIG = $o, VI = $v; public const string GAME = `"$GAME`", TAG = `"$Tag`"; }" | Set-Content -Encoding ascii Ver.cs
 
 Add-Type -AssemblyName System.Drawing
 # Icon: mat nhan vat trong bg.png, PNG 256 boc trong ICO
