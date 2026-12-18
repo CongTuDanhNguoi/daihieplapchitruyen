@@ -8,7 +8,6 @@ data/lo/
 data/*.log
 data/agy_test.*
 installer/*.exe
-!installer/xdelta3.exe
-installer/vi.xdelta
+installer/vi.bin.gz
 installer/app.ico
 installer/Ver.cs

@@ -25,7 +25,7 @@ Bản vá làm cho game bản `v1.2.0908b75`. Game cập nhật thì bộ cài s
 - `tools/vao.py`: vá cột VI vào bundle.
 - `data/vi.tsv`: bản dịch (cột `i` là số dòng trong bảng gốc, cột `vi` là câu dịch).
 - `data/luat_dich.md`: luật dịch, cách xưng hô, thuật ngữ.
-- `installer/`: bộ cài WinForms (C#, .NET Framework 4), nhúng bản vá xdelta.
+- `installer/`: bộ cài WinForms (C#, .NET Framework 4), nhúng bản vá vá theo mã chuỗi (UName).
 
 ## Build bộ cài
 

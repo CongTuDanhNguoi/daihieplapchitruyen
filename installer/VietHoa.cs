@@ -1,4 +1,4 @@
-// Bo cai Viet hoa Hero's Adventure: Road to Passion (Dai Hiep Lap Chi Truyen). Build: csc C# 5 (.NET Framework 4), xem build.ps1.
+﻿// Bo cai Viet hoa Hero's Adventure: Road to Passion (Dai Hiep Lap Chi Truyen). Build: csc C# 5 (.NET Framework 4), xem build.ps1.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -26,7 +26,7 @@ static class Prog
             AttachConsole(-1);
             try
             {
-                Console.WriteLine(args[0] == "/install" ? Core.Install(args[1]) : Core.Uninstall(args[1]));
+                Console.WriteLine(args[0] == "/install" ? Core.Install(Core.Resolve(args[1])) : Core.Uninstall(Core.Resolve(args[1])));
                 return 0;
             }
             catch (Exception e) { Console.WriteLine("LOI: " + e.Message); return 1; }
@@ -49,8 +49,6 @@ class UserError : Exception { public UserError(string m) : base(m) { } }
 
 static class Core
 {
-    // ORIG, VI: kich thuoc bundle goc va ban Viet, build.ps1 ghi vao Ver.cs
-    public const long ORIG = Ver.ORIG, VI = Ver.VI;
     public const string GAME_PROC = "Wulin";
     const string BUNDLE = @"Wulin_Data\StreamingAssets\aa\StandaloneWindows64\config_assets_all.bundle";
     static string Target(string dir) { return Path.Combine(dir, BUNDLE); }
@@ -61,6 +59,8 @@ static class Core
 
     public enum State { Empty, NoGame, Original, Installed, OldVi, WrongVersion, GameUpdated }
 
+    // File .viethoa ghi "3 <kich thuoc bundle luc cai>". Kich thuoc lech nghia la Steam da thay bundle (.ban_goc la cua ban game cu).
+    // shortcut: dau cu (v0.1/v0.2) chi la 1 so, coi la Viet hoa cu (OldVi); bo khi khong con ai dung.
     public static State Check(string dir)
     {
         if (string.IsNullOrWhiteSpace(dir)) return State.Empty;
@@ -68,57 +68,39 @@ static class Core
         if (!IsGame(dir)) return State.NoGame;
         long d = Size(dw), b = Size(dw + ".ban_goc");
         if (d < 0) return State.NoGame;
-        if (d == VI) return State.Installed;
-        if (d == ORIG) return State.Original;
-        if (b == ORIG) return IsOurs(dw, d) ? State.OldVi : State.GameUpdated;
-        return State.WrongVersion;
-    }
-
-    // File .viethoa ghi kich thuoc bundle luc cai. Lech nghia la Steam da thay bundle, .ban_goc la cua ban game cu.
-    // shortcut: ban cai cu (truoc khi co file nay) khong co dau, coi nhu Viet hoa cu; bo khi khong con ai dung v0.1.
-    static bool IsOurs(string dw, long d)
-    {
+        if (b < 0) return State.Original;
+        string mark = File.Exists(dw + ".viethoa") ? File.ReadAllText(dw + ".viethoa").Trim() : "";
         long m;
-        return !File.Exists(dw + ".viethoa") || (long.TryParse(File.ReadAllText(dw + ".viethoa").Trim(), out m) && m == d);
+        if (mark.StartsWith("3 ") && long.TryParse(mark.Substring(2), out m)) return m == d ? State.Installed : State.GameUpdated;
+        if (long.TryParse(mark, out m)) return m == d ? State.OldVi : State.GameUpdated;
+        return State.OldVi;
     }
 
     static void EnsureGameClosed()
     {
         if (Process.GetProcessesByName(GAME_PROC).Length > 0)
-            throw new UserError("Game đang mở. Tắt game rồi thử lại nhé.");
+            throw new UserError("Tắt game rồi bấm lại nhé.");
     }
 
     public static string Install(string dir)
     {
         EnsureGameClosed();
         string dw = Target(dir), bk = dw + ".ban_goc", tmp = dw + ".vi_tmp";
-        // Khong chan theo kich thuoc: cu thu va, xdelta tu kiem ket qua (checksum + kich thuoc), sai thi game van nguyen.
-        // Nguon va: ban sao luu neu con dung, con lai la chinh file hien tai (ban goc, hoac ban Steam vua cap nhat).
-        string src = (Size(bk) == ORIG && Check(dir) != State.GameUpdated) ? bk : dw;
-
-        string tool = Path.Combine(Path.GetTempPath(), "VietHoa_HeroAdventure");
-        Directory.CreateDirectory(tool);
-        string x3 = Path.Combine(tool, "xdelta3.exe"), patch = Path.Combine(tool, "vi.xdelta");
-        Extract("xdelta3.exe", x3);
-        Extract("vi.xdelta", patch);
-
-        var psi = new ProcessStartInfo(x3, "-d -f -s \"" + src + "\" \"" + patch + "\" \"" + tmp + "\"");
-        psi.UseShellExecute = false; psi.CreateNoWindow = true; psi.RedirectStandardError = true;
-        string err; int code;
-        using (var p = Process.Start(psi)) { err = p.StandardError.ReadToEnd(); p.WaitForExit(); code = p.ExitCode; }
-        try { Directory.Delete(tool, true); } catch { }
-
-        if (code != 0 || Size(tmp) != VI)
+        // Nguon va: ban sao luu neu con dung (da cai truoc do va game chua doi), con lai la chinh file hien tai (ban goc hoac ban Steam moi).
+        var st = Check(dir);
+        bool fromBackup = st == State.Installed || st == State.OldVi;
+        string src = fromBackup ? bk : dw;
+        long vlen;
+        try { Patcher.Build(src, tmp, Patcher.LoadVi()); vlen = Size(tmp); }
+        catch (Exception e)
         {
             try { File.Delete(tmp); } catch { }
-            throw new UserError(src == dw
-                ? "File chữ của game khác bản gốc mà bản vá cần (có thể game vừa cập nhật lớn, hoặc đang là bản Việt hóa cũ mà mất file sao lưu), nên không vá được. Game vẫn nguyên như cũ. Dùng Verify integrity of game files trên Steam rồi cài lại, hoặc chờ bản Việt hóa mới."
-                : "Vá không thành công, game vẫn nguyên như cũ. Chi tiết: " + (err.Trim().Length > 0 ? err.Trim() : "kích thước file sai"));
+            throw new UserError("Vá không thành công, game vẫn nguyên như cũ. Chi tiết: " + (e is UserError ? e.Message : e.GetType().Name + ": " + e.Message));
         }
-        if (src == dw) File.Copy(dw, bk, true); // vá được nghĩa là dw đúng là bản gốc: giữ làm bản sao lưu
+        if (!fromBackup) File.Copy(dw, bk, true);
         File.Delete(dw);
         File.Move(tmp, dw);
-        File.WriteAllText(dw + ".viethoa", VI.ToString());
+        File.WriteAllText(dw + ".viethoa", "3 " + vlen);
 
         string self = Application.ExecutablePath, uninst = Path.Combine(dir, "Go_Viet_Hoa.exe");
         if (!string.Equals(Path.GetFullPath(self), Path.GetFullPath(uninst), StringComparison.OrdinalIgnoreCase))
@@ -130,12 +112,9 @@ static class Core
     {
         EnsureGameClosed();
         string dw = Target(dir), bk = dw + ".ban_goc";
-        if (Size(bk) != ORIG)
-        {
-            if (Size(dw) == ORIG) return "Game đang là bản gốc rồi.";
-            throw new UserError("Không tìm thấy bản sao lưu config_assets_all.bundle.ban_goc. Trên Steam, bạn có thể dùng Verify integrity of game files để lấy lại bản gốc.");
-        }
-        if (Check(dir) == State.GameUpdated)
+        var st = Check(dir);
+        if (st == State.Original) return "Game đang là bản gốc rồi.";
+        if (st == State.GameUpdated)
         {
             // Bundle hien tai la ban moi cua Steam, khong co Viet hoa: chi xoa sao luu cu, khong ghi de
             File.Delete(bk); File.Delete(dw + ".viethoa");
@@ -155,11 +134,26 @@ static class Core
     const string REG = @"HKEY_CURRENT_USER\Software\VietHoaHeroAdventure";
     public static void SaveDir(string dir) { try { Registry.SetValue(REG, "LastDir", dir); } catch { } }
 
-    // Thu muc game: co Wulin.exe va thu muc Wulin_Data
+    // Thu muc game: co file chu (config_assets_all.bundle) o dung cho cua no. Khong doi Wulin.exe, ten exe doi cung duoc.
     static bool IsGame(string d)
     {
-        try { return File.Exists(Path.Combine(d, "Wulin.exe")) && Directory.Exists(Path.Combine(d, "Wulin_Data")); }
+        try { return File.Exists(Target(d)); }
         catch { return false; }
+    }
+
+    // Nguoi dung chon thu muc nao cung duoc: chinh thu muc game, Wulin_Data, file Wulin.exe... leo len toi da 6 cap de tim thu muc game.
+    public static string Resolve(string path)
+    {
+        try
+        {
+            string d = (path ?? "").Trim().Trim('"');
+            if (d.Length == 0) return d;
+            if (File.Exists(d)) d = Path.GetDirectoryName(d);
+            for (int i = 0; i < 6 && !string.IsNullOrEmpty(d); i++, d = Path.GetDirectoryName(d))
+                if (IsGame(d)) return d;
+        }
+        catch { }
+        return path;
     }
 
     // Do nhanh: thu muc lan truoc, cho dat bo cai, cac thu vien Steam

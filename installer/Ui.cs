@@ -601,32 +601,30 @@ class MainForm : Form
         t.Start();
     }
 
-    string Dir { get { return field.Box.Text.Trim().Trim('"'); } }
+    string Dir { get { return Core.Resolve(field.Box.Text); } }
 
     void Refresh2()
     {
         if (busy) return;
         var st = Core.Check(Dir);
         bool hasBk = st != Core.State.Empty && File.Exists(Path.Combine(Dir, @"Wulin_Data\StreamingAssets\aa\StandaloneWindows64\config_assets_all.bundle.ban_goc"));
-        bMain.Text = st == Core.State.Installed ? "Xong" : st == Core.State.OldVi ? "Cập nhật" : (st == Core.State.WrongVersion || st == Core.State.GameUpdated) ? "Thử cài" : "Cài Việt hóa";
+        bool ok = st != Core.State.Empty && st != Core.State.NoGame;
+        bMain.Text = st == Core.State.Installed ? "Xong" : "Cài Việt hóa";
         bMain.Icon = st == Core.State.Installed ? G.Ico.Check : G.Ico.Download;
-        bMain.Enabled = st == Core.State.Original || st == Core.State.OldVi || st == Core.State.Installed || st == Core.State.WrongVersion || st == Core.State.GameUpdated;
-        bUninst.Enabled = hasBk && (st == Core.State.Installed || st == Core.State.OldVi || st == Core.State.WrongVersion || st == Core.State.GameUpdated);
+        bMain.Enabled = ok;
+        bUninst.Enabled = hasBk && ok;
         switch (st)
         {
             case Core.State.Empty: status.Set(St.Info, "Chọn thư mục game để bắt đầu."); break;
-            case Core.State.NoGame: status.Set(St.Err, "Không thấy Wulin.exe ở thư mục này. Bản Steam: chuột phải vào game, chọn Manage → Browse local files rồi chép đường dẫn vào ô trên."); break;
-            case Core.State.Original: status.Set(St.Ok, "Tìm thấy game, bản gốc. Sẵn sàng cài."); break;
+            case Core.State.NoGame: status.Set(St.Err, "Không thấy file chữ của game ở thư mục này. Bản Steam: chuột phải vào game, chọn Manage → Browse local files rồi chép đường dẫn vào ô trên."); break;
             case Core.State.Installed: status.Set(St.Ok, "Đã cài Việt hóa. Vào game, mở Cài đặt (Settings), chọn ngôn ngữ Tiếng Việt."); break;
-            case Core.State.OldVi: status.Set(St.Warn, "Đang có bản Việt hóa khác. Bấm Cập nhật để thay bằng bản này."); break;
-            case Core.State.GameUpdated: status.Set(St.Warn, "Game có vẻ vừa cập nhật. Bấm Thử cài: vá được thì tốt, không thì game vẫn nguyên."); break;
-            default: status.Set(St.Warn, "File chữ của game khác bản gốc. Bấm Thử cài: vá được thì tốt, không thì game vẫn nguyên."); break;
+            default: status.Set(St.Ok, "Tìm thấy game. Sẵn sàng cài."); break;
         }
     }
 
     void Browse()
     {
-        using (var d = new OpenFileDialog { Title = "Chọn file Wulin.exe trong thư mục game", Filter = "Game (Wulin.exe)|Wulin.exe|Mọi file|*.*" })
+        using (var d = new OpenFileDialog { Title = "Chọn một file bất kỳ trong thư mục game (ví dụ Wulin.exe)", Filter = "Mọi file|*.*" })
         {
             if (Directory.Exists(Dir)) d.InitialDirectory = Dir;
             if (d.ShowDialog(this) == DialogResult.OK) field.Box.Text = Path.GetDirectoryName(d.FileName);
