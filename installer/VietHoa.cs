@@ -59,7 +59,7 @@ static class Core
 
     static long Size(string f) { return File.Exists(f) ? new FileInfo(f).Length : -1; }
 
-    public enum State { Empty, NoGame, Original, Installed, OldVi, WrongVersion }
+    public enum State { Empty, NoGame, Original, Installed, OldVi, WrongVersion, GameUpdated }
 
     public static State Check(string dir)
     {
@@ -70,9 +70,19 @@ static class Core
         if (d < 0) return State.NoGame;
         if (d == VI) return State.Installed;
         if (d == ORIG) return State.Original;
-        if (b == ORIG) return State.OldVi;
+        if (b == ORIG) return IsOurs(dw, d) ? State.OldVi : State.GameUpdated;
         return State.WrongVersion;
     }
+
+    // File .viethoa ghi kich thuoc bundle luc cai. Lech nghia la Steam da thay bundle, .ban_goc la cua ban game cu.
+    // shortcut: ban cai cu (truoc khi co file nay) khong co dau, coi nhu Viet hoa cu; bo khi khong con ai dung v0.1.
+    static bool IsOurs(string dw, long d)
+    {
+        long m;
+        return !File.Exists(dw + ".viethoa") || (long.TryParse(File.ReadAllText(dw + ".viethoa").Trim(), out m) && m == d);
+    }
+
+    const string MSG_UPDATED = "Steam đã cập nhật game lên bản mới, còn Việt hóa này làm cho bản " + Ver.GAME + " nên bộ cài không vá. Chờ bản Việt hóa mới nhé.";
 
     static void EnsureGameClosed()
     {
@@ -84,6 +94,7 @@ static class Core
     {
         EnsureGameClosed();
         string dw = Target(dir), bk = dw + ".ban_goc", tmp = dw + ".vi_tmp";
+        if (Check(dir) == State.GameUpdated) throw new UserError(MSG_UPDATED);
         if (Size(bk) != ORIG)
         {
             if (Size(dw) != ORIG)
@@ -110,6 +121,7 @@ static class Core
         }
         File.Delete(dw);
         File.Move(tmp, dw);
+        File.WriteAllText(dw + ".viethoa", VI.ToString());
 
         string self = Application.ExecutablePath, uninst = Path.Combine(dir, "Go_Viet_Hoa.exe");
         if (!string.Equals(Path.GetFullPath(self), Path.GetFullPath(uninst), StringComparison.OrdinalIgnoreCase))
@@ -126,8 +138,15 @@ static class Core
             if (Size(dw) == ORIG) return "Game đang là bản gốc rồi.";
             throw new UserError("Không tìm thấy bản sao lưu config_assets_all.bundle.ban_goc. Trên Steam, bạn có thể dùng Verify integrity of game files để lấy lại bản gốc.");
         }
+        if (Check(dir) == State.GameUpdated)
+        {
+            // Bundle hien tai la ban moi cua Steam, khong co Viet hoa: chi xoa sao luu cu, khong ghi de
+            File.Delete(bk); File.Delete(dw + ".viethoa");
+            return "Game đã là bản mới của Steam, không còn Việt hóa. Đã xóa bản sao lưu cũ.";
+        }
         if (File.Exists(dw)) File.Delete(dw);
         File.Move(bk, dw);
+        File.Delete(dw + ".viethoa");
         return "Đã gỡ Việt hóa, game về bản gốc.";
     }
 

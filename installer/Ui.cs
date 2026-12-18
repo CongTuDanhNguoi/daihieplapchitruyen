@@ -572,7 +572,7 @@ class MainForm : Form
         bMain.Text = st == Core.State.Installed ? "Xong" : st == Core.State.OldVi ? "Cập nhật" : "Cài Việt hóa";
         bMain.Icon = st == Core.State.Installed ? G.Ico.Check : G.Ico.Download;
         bMain.Enabled = st == Core.State.Original || st == Core.State.OldVi || st == Core.State.Installed;
-        bUninst.Enabled = hasBk && (st == Core.State.Installed || st == Core.State.OldVi || st == Core.State.WrongVersion);
+        bUninst.Enabled = hasBk && (st == Core.State.Installed || st == Core.State.OldVi || st == Core.State.WrongVersion || st == Core.State.GameUpdated);
         switch (st)
         {
             case Core.State.Empty: status.Set(St.Info, "Chọn thư mục game để bắt đầu."); break;
@@ -580,6 +580,7 @@ class MainForm : Form
             case Core.State.Original: status.Set(St.Ok, "Tìm thấy game, bản gốc. Sẵn sàng cài."); break;
             case Core.State.Installed: status.Set(St.Ok, "Đã cài Việt hóa. Vào game, mở Cài đặt (Settings), chọn ngôn ngữ Tiếng Việt."); break;
             case Core.State.OldVi: status.Set(St.Warn, "Đang có bản Việt hóa khác. Bấm Cập nhật để thay bằng bản này."); break;
+            case Core.State.GameUpdated: status.Set(St.Warn, "Steam đã cập nhật game lên bản mới, Việt hóa này chưa hỗ trợ. Chờ bản Việt hóa mới nhé."); break;
             default: status.Set(St.Err, "Phiên bản game này khác bản mà Việt hóa hỗ trợ. Bộ cài sẽ không đụng vào game."); break;
         }
     }
