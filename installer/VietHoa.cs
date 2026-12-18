@@ -82,8 +82,6 @@ static class Core
         return !File.Exists(dw + ".viethoa") || (long.TryParse(File.ReadAllText(dw + ".viethoa").Trim(), out m) && m == d);
     }
 
-    const string MSG_UPDATED = "Steam đã cập nhật game lên bản mới, còn Việt hóa này làm cho bản " + Ver.GAME + " nên bộ cài không vá. Chờ bản Việt hóa mới nhé.";
-
     static void EnsureGameClosed()
     {
         if (Process.GetProcessesByName(GAME_PROC).Length > 0)
@@ -94,13 +92,9 @@ static class Core
     {
         EnsureGameClosed();
         string dw = Target(dir), bk = dw + ".ban_goc", tmp = dw + ".vi_tmp";
-        if (Check(dir) == State.GameUpdated) throw new UserError(MSG_UPDATED);
-        if (Size(bk) != ORIG)
-        {
-            if (Size(dw) != ORIG)
-                throw new UserError("Phiên bản game này khác bản mà Việt hóa hỗ trợ (" + Ver.GAME + "), nên bộ cài không đụng vào. Nếu bạn vừa cập nhật game trên Steam, hãy báo mình để làm bản vá mới.");
-            File.Copy(dw, bk, true); // sao luu ban goc truoc khi dung vao bundle
-        }
+        // Khong chan theo kich thuoc: cu thu va, xdelta tu kiem ket qua (checksum + kich thuoc), sai thi game van nguyen.
+        // Nguon va: ban sao luu neu con dung, con lai la chinh file hien tai (ban goc, hoac ban Steam vua cap nhat).
+        string src = (Size(bk) == ORIG && Check(dir) != State.GameUpdated) ? bk : dw;
 
         string tool = Path.Combine(Path.GetTempPath(), "VietHoa_HeroAdventure");
         Directory.CreateDirectory(tool);
@@ -108,7 +102,7 @@ static class Core
         Extract("xdelta3.exe", x3);
         Extract("vi.xdelta", patch);
 
-        var psi = new ProcessStartInfo(x3, "-d -f -s \"" + bk + "\" \"" + patch + "\" \"" + tmp + "\"");
+        var psi = new ProcessStartInfo(x3, "-d -f -s \"" + src + "\" \"" + patch + "\" \"" + tmp + "\"");
         psi.UseShellExecute = false; psi.CreateNoWindow = true; psi.RedirectStandardError = true;
         string err; int code;
         using (var p = Process.Start(psi)) { err = p.StandardError.ReadToEnd(); p.WaitForExit(); code = p.ExitCode; }
@@ -117,8 +111,11 @@ static class Core
         if (code != 0 || Size(tmp) != VI)
         {
             try { File.Delete(tmp); } catch { }
-            throw new UserError("Vá không thành công, game vẫn nguyên như cũ. Chi tiết: " + (err.Trim().Length > 0 ? err.Trim() : "kích thước file sai"));
+            throw new UserError(src == dw
+                ? "File chữ của game khác bản gốc mà bản vá cần (có thể game vừa cập nhật lớn, hoặc đang là bản Việt hóa cũ mà mất file sao lưu), nên không vá được. Game vẫn nguyên như cũ. Dùng Verify integrity of game files trên Steam rồi cài lại, hoặc chờ bản Việt hóa mới."
+                : "Vá không thành công, game vẫn nguyên như cũ. Chi tiết: " + (err.Trim().Length > 0 ? err.Trim() : "kích thước file sai"));
         }
+        if (src == dw) File.Copy(dw, bk, true); // vá được nghĩa là dw đúng là bản gốc: giữ làm bản sao lưu
         File.Delete(dw);
         File.Move(tmp, dw);
         File.WriteAllText(dw + ".viethoa", VI.ToString());

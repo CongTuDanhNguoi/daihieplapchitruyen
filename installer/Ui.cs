@@ -569,9 +569,9 @@ class MainForm : Form
         if (busy) return;
         var st = Core.Check(Dir);
         bool hasBk = st != Core.State.Empty && File.Exists(Path.Combine(Dir, @"Wulin_Data\StreamingAssets\aa\StandaloneWindows64\config_assets_all.bundle.ban_goc"));
-        bMain.Text = st == Core.State.Installed ? "Xong" : st == Core.State.OldVi ? "Cập nhật" : "Cài Việt hóa";
+        bMain.Text = st == Core.State.Installed ? "Xong" : st == Core.State.OldVi ? "Cập nhật" : (st == Core.State.WrongVersion || st == Core.State.GameUpdated) ? "Thử cài" : "Cài Việt hóa";
         bMain.Icon = st == Core.State.Installed ? G.Ico.Check : G.Ico.Download;
-        bMain.Enabled = st == Core.State.Original || st == Core.State.OldVi || st == Core.State.Installed;
+        bMain.Enabled = st == Core.State.Original || st == Core.State.OldVi || st == Core.State.Installed || st == Core.State.WrongVersion || st == Core.State.GameUpdated;
         bUninst.Enabled = hasBk && (st == Core.State.Installed || st == Core.State.OldVi || st == Core.State.WrongVersion || st == Core.State.GameUpdated);
         switch (st)
         {
@@ -580,8 +580,8 @@ class MainForm : Form
             case Core.State.Original: status.Set(St.Ok, "Tìm thấy game, bản gốc. Sẵn sàng cài."); break;
             case Core.State.Installed: status.Set(St.Ok, "Đã cài Việt hóa. Vào game, mở Cài đặt (Settings), chọn ngôn ngữ Tiếng Việt."); break;
             case Core.State.OldVi: status.Set(St.Warn, "Đang có bản Việt hóa khác. Bấm Cập nhật để thay bằng bản này."); break;
-            case Core.State.GameUpdated: status.Set(St.Warn, "Steam đã cập nhật game lên bản mới, Việt hóa này chưa hỗ trợ. Chờ bản Việt hóa mới nhé."); break;
-            default: status.Set(St.Err, "Phiên bản game này khác bản mà Việt hóa hỗ trợ. Bộ cài sẽ không đụng vào game."); break;
+            case Core.State.GameUpdated: status.Set(St.Warn, "Game có vẻ vừa cập nhật. Bấm Thử cài: vá được thì tốt, không thì game vẫn nguyên."); break;
+            default: status.Set(St.Warn, "File chữ của game khác bản gốc. Bấm Thử cài: vá được thì tốt, không thì game vẫn nguyên."); break;
         }
     }
 
