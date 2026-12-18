@@ -325,7 +325,7 @@ class MainForm : Form
         bClose.Click += (s, e) => Close();
 
         bNew = new Btn(Kind.Secondary, G.Ico.Download, "", new Rectangle(S(196), S(10), S(210), S(32))) { Visible = false };
-        bNew.Click += (s, e) => { try { Process.Start(new ProcessStartInfo("https://github.com/" + REPO + "/releases/latest") { UseShellExecute = true }); } catch { } };
+        bNew.Click += (s, e) => { try { Process.Start(new ProcessStartInfo("https://github.com/" + REPO + "/releases/latest/download/VietHoa_HeroAdventure.exe") { UseShellExecute = true }); } catch { } };
 
         field = new Field(new Rectangle(S(32), S(468), S(562), S(46)));
         field.Box.TextChanged += (s, e) => Refresh2();
