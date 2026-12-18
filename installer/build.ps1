@@ -1,4 +1,5 @@
 ﻿# Build bo cai: dich.py xuat -> vao.py (bundle Viet) -> xdelta -> Ver.cs -> csc. Chay: powershell -File installer\build.ps1
+param([string]$Out = 'VietHoa_HeroAdventure.exe')
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $root = Split-Path $PSScriptRoot
@@ -32,8 +33,8 @@ $bw.Write([byte]0); $bw.Write([byte]0); $bw.Write([byte]0); $bw.Write([byte]0)
 $bw.Write([uint16]1); $bw.Write([uint16]32); $bw.Write([uint32]$png.Length); $bw.Write([uint32]22); $bw.Write($png); $bw.Close()
 
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-& $csc /nologo /target:winexe /optimize+ /codepage:65001 /out:VietHoa_HeroAdventure.exe /win32icon:app.ico `
+& $csc /nologo /target:winexe /optimize+ /codepage:65001 /out:$Out /win32icon:app.ico `
   /r:System.Windows.Forms.dll /r:System.Drawing.dll `
   /resource:bg.png,bg.png /resource:qr.png,qr.png /resource:vi.xdelta,vi.xdelta /resource:xdelta3.exe,xdelta3.exe VietHoa.cs Ui.cs Ver.cs
 if ($LASTEXITCODE) { throw 'csc failed' }
-Get-Item VietHoa_HeroAdventure.exe | Select Name, Length
+Get-Item $Out | Select Name, Length
