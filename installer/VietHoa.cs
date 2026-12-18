@@ -59,8 +59,10 @@ static class Core
 
     public enum State { Empty, NoGame, Original, Installed, OldVi, WrongVersion, GameUpdated }
 
-    // File .viethoa ghi "3 <kich thuoc bundle luc cai>". Kich thuoc lech nghia la Steam da thay bundle (.ban_goc la cua ban game cu).
-    // shortcut: dau cu (v0.1/v0.2) chi la 1 so, coi la Viet hoa cu (OldVi); bo khi khong con ai dung.
+    // File .viethoa ghi "4 <kich thuoc bundle luc cai> <kich thuoc ban dich nhung trong exe>".
+    // Kich thuoc bundle lech: Steam da thay bundle (.ban_goc la cua ban game cu). Kich thuoc ban dich lech: exe nay co ban dich khac, can cai lai.
+    // shortcut: dau cu (v0.1 ... v0.3) khong ghi ban dich nen coi la Viet hoa cu (OldVi); bo khi khong con ai dung.
+    static string ViId() { using (var s = Res("vi.bin.gz")) return s.Length.ToString(); }
     public static State Check(string dir)
     {
         if (string.IsNullOrWhiteSpace(dir)) return State.Empty;
@@ -71,7 +73,9 @@ static class Core
         if (b < 0) return State.Original;
         string mark = File.Exists(dw + ".viethoa") ? File.ReadAllText(dw + ".viethoa").Trim() : "";
         long m;
-        if (mark.StartsWith("3 ") && long.TryParse(mark.Substring(2), out m)) return m == d ? State.Installed : State.GameUpdated;
+        var w = mark.Split(' ');
+        if (w.Length == 3 && w[0] == "4" && long.TryParse(w[1], out m)) return m != d ? State.GameUpdated : w[2] == ViId() ? State.Installed : State.OldVi;
+        if (w.Length == 2 && w[0] == "3" && long.TryParse(w[1], out m)) return m == d ? State.OldVi : State.GameUpdated;
         if (long.TryParse(mark, out m)) return m == d ? State.OldVi : State.GameUpdated;
         return State.OldVi;
     }
@@ -100,7 +104,7 @@ static class Core
         if (!fromBackup) File.Copy(dw, bk, true);
         File.Delete(dw);
         File.Move(tmp, dw);
-        File.WriteAllText(dw + ".viethoa", "3 " + vlen);
+        File.WriteAllText(dw + ".viethoa", "4 " + vlen + " " + ViId());
 
         string self = Application.ExecutablePath, uninst = Path.Combine(dir, "Go_Viet_Hoa.exe");
         if (!string.Equals(Path.GetFullPath(self), Path.GetFullPath(uninst), StringComparison.OrdinalIgnoreCase))
