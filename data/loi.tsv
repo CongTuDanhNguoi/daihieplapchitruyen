@@ -1,50 +1,429 @@
-11739	thiếu id	'江湖成就'	None
-11630	thiếu id	'全部投入'	None
-70112	thiếu id	'且'	None
-71090	thiếu id	'夜摩坊拍卖会'	None
-11580	thiếu id	'选择鉴定数量'	None
-11581	thiếu id	'选择拿回数量'	None
-11584	thiếu id	'鉴定'	None
-11585	thiếu id	'可鉴定的道具'	None
-11586	thiếu id	'鉴定结果'	None
-70168	thiếu id	'字画'	None
-70169	thiếu id	'书籍'	None
-70170	thiếu id	'古董'	None
-70171	thiếu id	'饰品'	None
-22954	thiếu id	'七日断肠'	None
-24949	thiếu id	'已交付'	None
-24950	thiếu id	'接取'	None
-24951	thiếu id	'已逾期'	None
-70515	thiếu id	'上缴食物'	None
-70516	thiếu id	'上缴水果'	None
-70517	thiếu id	'上缴肉食'	None
-70518	thiếu id	'上缴酒'	None
-70519	thiếu id	'上缴武器'	None
-70520	thiếu id	'上缴护甲'	None
-70521	thiếu id	'击杀野猪'	None
-70522	thiếu id	'击杀蛇'	None
-70523	thiếu id	'搜集食物'	None
-70524	thiếu id	'搜集水果'	None
-70525	thiếu id	'搜集肉食'	None
-70526	thiếu id	'搜集酒'	None
-70527	thiếu id	'搜集药品'	None
-70528	thiếu id	'搜集菜肴'	None
-70529	thiếu id	'搜集水产'	None
-70530	thiếu id	'搜集木材'	None
-70531	thiếu id	'搜集矿石'	None
-70532	thiếu id	'搜集武器'	None
-70533	thiếu id	'搜集护甲'	None
-70534	thiếu id	'搜集药材'	None
-70535	thiếu id	'击杀野狼'	None
-70536	thiếu id	'狼王啸月'	None
-70537	thiếu id	'搜集虫子'	None
-70538	thiếu id	'搜集摆件'	None
-70539	thiếu id	'搜集暗器'	None
-70540	thiếu id	'搜集毒物'	None
-70541	thiếu id	'寻衅神捕门'	None
-70542	thiếu id	'击杀洛千雪'	None
-70543	thiếu id	'击杀裘之墨'	None
-70544	thiếu id	'击杀洛天雄'	None
-70545	thiếu id	'搜集-酒'	None
-70546	thiếu id	'制裁燕子窝'	None
 78352	còn chữ Hán	'霖安城老学究'	'Lão học究 thành Lâm An'
+12007	sai thẻ/placeholder	'[阳]'	'[Dương]'
+430	sai thẻ/placeholder	'对钻研暗器技巧有超乎常人的执著，<#29F161>暗器上限提升到500</color></color>。'	'Say mê nghiên cứu ám khí hơn người thường, <#29F161>giới hạn ám khí nâng lên 500</color>.'
+482	sai thẻ/placeholder	'<#29F161>初始名声5级、初始铜钱20000、异性送礼效果提升25%</color>。'	'<#29F161>Danh tiếng khởi đầu cấp 5, đồng tiền khởi đầu 20000, hiệu quả tặng quà cho người khác giới tăng 25%</#29F161>'
+595	sai thẻ/placeholder	'攻击<#29F161>伤害增加25%，集气速度-10。'	'Khi tấn công <#29F161>sát thương tăng 25%, tốc độ tụ khí -10</color>.'
+621	sai thẻ/placeholder	'对动物类敌人<#29F161>最终伤害增加30%</color>。'	'<#29F161>Sát thương cuối</color> gây lên kẻ địch loài thú <#29F161>tăng 30%</color>.'
+25574	còn chữ Hán	'那个秘密藏了多年……|又馋酒了，可惜没余钱了。|平静的生活不知还有多久。|很多事情已经被忘记了吧。|怀念当年的日子啊。|{NpcJobTalk:自我称呼}这身本事没机会施展了。|新来的小家伙有点意思。|该去迷踪林打野味卖钱了'	'Bí mật đó giấu nhiều năm rồi...|Lại thèm rượu, tiếc là không còn dư tiền.|Cuộc sống bình lặng không biết còn được bao lâu.|Nhiều chuyện chắc đã bị lãng quên rồi.|Nhớ những ngày năm xưa quá.|{NpcJobTalk:自我称呼}bản lĩnh này không có dịp thi triển nữa rồi.|Tiểu tử mới đến cũng thú vị đấy.|Đến lúc vào Mê Tung Lâm săn thú rừng bán lấy tiền rồi'
+25575	còn chữ Hán	'砍柴是个体力活。|迷踪林真是太危险了。|要是有猎户的本事就好了。|还是打猎更赚钱。|{NpcJobTalk:自我称呼}要是不在了，小花怎么办。|日复一日的砍柴，太无聊了。|迷踪林里有不少木材品质不俗。|这辈子过得真平淡'	'Đốn củi là việc nặng nhọc.|Mê Tung Lâm thật quá nguy hiểm.|Giá có bản lĩnh của thợ săn thì tốt.|Vẫn là săn bắn kiếm hơn.|{NpcJobTalk:自我称呼}nếu không còn, Tiểu Hoa biết làm sao.|Ngày qua ngày đốn củi, chán quá.|Trong Mê Tung Lâm có không ít gỗ phẩm chất tốt.|Cả đời này sống thật bình đạm'
+25578	còn chữ Hán	'最近太平静了，不寻常啊。|{NpcJobTalk:自我称呼}就指望小宝了。|感觉猎户和铁匠不对付啊。|想{NpcJobTalk:自我称呼}当年，差点高中状元……|小宝总想当大侠，胡闹！|守护村子的秘密真辛苦啊。|不要指望从{NpcJobTalk:自我称呼}话里套出什么线索。|好勇斗狠，这算什么侠客！'	'Dạo này quá yên bình, không bình thường.|{NpcJobTalk:自我称呼}chỉ trông cậy vào Tiểu Bảo.|Thấy thợ săn với thợ rèn không hợp nhau.|Nghĩ năm xưa {NpcJobTalk:自我称呼}suýt đỗ Trạng Nguyên...|Tiểu Bảo cứ muốn làm đại hiệp, nghịch ngợm!|Canh giữ bí mật của thôn thật vất vả.|Đừng mong moi được manh mối gì từ lời {NpcJobTalk:自我称呼}.|Hiếu dũng đấu ngoan, thế này tính gì hiệp khách!'
+25588	còn chữ Hán	'半本《伤寒》走天下。|好歹{NpcJobTalk:自我称呼}也曾是百草门学徒。|少年不知愁，老来行路难。|此处草药比较低级啊。|真羡慕霖安城医馆的手段。|不要过分依赖吃药治疗。|吃药太多会在体内积累药毒。|听说野狼谷里有不错的草药'	'Nửa cuốn 《Thương Hàn》 đi khắp thiên hạ.|Dù sao {NpcJobTalk:自我称呼}cũng từng là học đồ Bách Thảo Môn.|Thiếu niên chẳng biết sầu, già rồi đường khó đi.|Thảo dược chỗ này khá thấp cấp.|Thật ngưỡng mộ thủ đoạn y quán thành Lâm An.|Đừng quá dựa vào uống thuốc chữa bệnh.|Uống thuốc nhiều sẽ tích độc thuốc trong cơ thể.|Nghe nói trong Dã Lang Cốc có thảo dược không tệ'
+25590	còn chữ Hán	'新鲜野味，顶级食材~|多亏猎户弄来这么多野味。|不加料的野味，个个腥臊。|谁敢拿{NpcJobTalk:自我称呼}的肉剁谁的手。|可惜{NpcJobTalk:自我称呼}没本事去打野味。|长期收购新鲜野味。|天天卖肉，{NpcJobTalk:自我称呼}也一身骚味。|小山村里能有肉吃也不错了'	'Thú rừng tươi, nguyên liệu hàng đầu~|May nhờ thợ săn mang đến nhiều thú rừng thế này.|Thú rừng không ướp gia vị thì con nào cũng hôi tanh.|Ai dám lấy thịt của {NpcJobTalk:自我称呼}thì chặt tay người đó.|Tiếc là {NpcJobTalk:自我称呼}không có bản lĩnh đi săn thú rừng.|Thu mua dài hạn thú rừng tươi.|Ngày nào cũng bán thịt, {NpcJobTalk:自我称呼}cũng nồng mùi hôi.|Ở thôn núi nhỏ có thịt ăn cũng tốt rồi'
+48216	sai thẻ/placeholder	'等我们借用完国运之力后，这三枚印玺都会还给{PlayerSurName}桑，蚍蜉城也会和{PlayerSurName}桑保持友好关系，无论{PlayerSurName}桑提出什么需求，都会尽力满足，如何？'	'Đợi chúng ta mượn xong quốc vận, cả ba chiếc ấn đều sẽ trả lại {PlayerSurName} san, Tỳ Phù Thành cũng sẽ giữ tình hữu hảo với {PlayerSurName} san, huynh đưa ra yêu cầu gì cũng sẽ dốc sức đáp ứng, thế nào?'
+3370	sai số dòng	'难怪这名字听着就这么憨厚、朴实。\n真搞不清楚，他怎么会招惹清风寨了，难道跟我一样冲动去挑衅了？'	'Thảo nào cái tên nghe đã thật thà chất phác thế. Thật không hiểu sao ông ấy lại chọc phải Thanh Phong Trại, chẳng lẽ cũng xúc động đi khiêu khích như ta?'
+15717	sai số dòng	'我不管！\n教不教他们就看你一句话。'	'Ta không biết! Dạy hay không dạy chỉ cần một lời của ngươi.'
+1027	sai thẻ/placeholder	'突袭<#29F161>成功率提升10%，突袭<#29F161>成长效率增加50%</color>。'	'<#29F161>Tỉ lệ đột kích thành công tăng 10%</color>, <#29F161>hiệu suất trưởng thành đột kích tăng 50%</color>.'
+1034	sai thẻ/placeholder	'通过战斗击杀对方获得的<#29F161>实战经验增加15%</color>。'	'<#29F161>Kinh nghiệm thực chiến</color> nhận được khi hạ địch <#29F161>tăng 15%</color>.'
+1027	sai thẻ/placeholder	'突袭<#29F161>成功率提升10%，突袭<#29F161>成长效率增加50%</color>。'	'Đột kích <#29F161>tỉ lệ thành công tăng 10%, đột kích hiệu suất trưởng thành tăng 50%</color>.'
+1091	sai thẻ/placeholder	'增加<#29F161>最大生命10%、增加<#29F161>最大内力10%</color>。'	'Tăng <#29F161>10% sinh lực tối đa, tăng 10% nội lực tối đa</color>.'
+1092	sai thẻ/placeholder	'通过战斗击杀对方获得的<#29F161>实战经验增加30%</color>。'	'<#29F161>Kinh nghiệm thực chiến</color> nhận được khi hạ địch <#29F161>tăng 30%</color>.'
+1104	sai thẻ/placeholder	'突袭<#29F161>成功率提升25%，突袭<#29F161>成长效率增加100%</color>。'	'Đột kích <#29F161>tỉ lệ thành công tăng 25%, đột kích hiệu suất trưởng thành tăng 100%</color>.'
+37747	còn chữ Hán	'诸位，请听在下一言，越蛮的事情在下已经查明，是只有几人的小队在作乱，已经完全不成气候。'	'Chư vị, xin nghe tại hạ một lời, chuyện Việt Man tại hạ đã điều tra rõ, chỉ là một toán nhỏ vài người gây loạn, hoàn toàn chẳng thành khí候.'
+1027	sai thẻ/placeholder	'突袭<#29F161>成功率提升10%，突袭<#29F161>成长效率增加50%</color>。'	'Đột kích <#29F161>tỉ lệ thành công tăng 10%, đột kích hiệu suất trưởng thành tăng 50%</color>.'
+1091	sai thẻ/placeholder	'增加<#29F161>最大生命10%、增加<#29F161>最大内力10%</color>。'	'Tăng <#29F161>10% sinh lực tối đa, tăng 10% nội lực tối đa</color>.'
+1104	sai thẻ/placeholder	'突袭<#29F161>成功率提升25%，突袭<#29F161>成长效率增加100%</color>。'	'Đột kích <#29F161>tỉ lệ thành công tăng 25%, đột kích hiệu suất trưởng thành tăng 100%</color>.'
+37848	sai số dấu |	'做什么的？|没听说过啊。|你知道吗？|我不知道。'	'Làm gì vậy?|Chưa nghe bao giờ.|Ngươi biết không?|Ta không biết.|'
+59124	sai thẻ/placeholder	'既然{PlayerSurName}少侠有需要，小女子自当从命。'	'Thiếu hiệp đã cần, tiểu nữ tự nhiên tuân mệnh.'
+59168	sai thẻ/placeholder	'{PlayerSurName}少侠，小女子一生偏居西南，只见过西南的飞禽走兽，没品味过中原的烟火气，若{PlayerSurName}少侠愿意，婉儿希望能挽{PlayerSurName}少侠之手，看遍世间的美景。'	'{PlayerSurName} thiếu hiệp, tiểu nữ cả đời ở ẩn Tây Nam, chỉ thấy chim muông thú rừng Tây Nam, chưa nếm khói lửa nhân gian Trung Nguyên, nếu {PlayerSurName} thiếu hiệp bằng lòng, Uyển Nhi mong được khoác tay thiếu hiệp, ngắm hết cảnh đẹp thế gian.'
+1200	sai thẻ/placeholder	'通过战斗击杀对方获得的<#29F161>实战经验提升25%</color>。'	'<#29F161>Kinh nghiệm thực chiến</color> nhận được khi hạ địch <#29F161>tăng 25%</color>.'
+59292	sai thẻ/placeholder	'……既然{PlayerSurName}少侠这么说了，好吧。\n在下惭愧，确实有些难处。'	'...Thiếu hiệp đã nói vậy, thôi được.\nTại hạ hổ thẹn, quả có chút khó khăn.'
+59292	sai thẻ/placeholder	'……既然{PlayerSurName}少侠这么说了，好吧。\n在下惭愧，确实有些难处。'	'...Thiếu hiệp đã nói vậy, thôi được.\nTại hạ hổ thẹn, quả có chút khó khăn.'
+19805	còn chữ Hán	'如今的方啸天已经不是当年那个雄才大略、英雄气概之人，圣火宗在他的领导下只会穷兵黩武四面树敌，用不了几年圣火宗就会在西域难以立足。'	'Phương Khiếu Thiên hiện nay đã không còn là người hùng tài đại lược, khí phách anh hùng năm xưa, Thánh Hỏa Tông dưới sự lãnh đạo của hắn chỉ biết hiếu chiến dụng binh, bốn phía树敌 địch, chẳng mấy năm Thánh Hỏa Tông sẽ khó đứng vững ở Tây Vực.'
+62606	sai số dòng	'{PlayerSurName}将军，船已经靠岸，怎么不见卸货的伙计啊？\n还有这么多人聚集在这里干什么？'	'Tướng quân {PlayerSurName}, thuyền đã cập bờ, sao không thấy phu bốc hàng? Còn nhiều người tụ tập ở đây làm gì?'
+23580	còn chữ Hán	'明日子时，霖安城群芳馆外凉亭赴约。'	'Giờ Tý ngày mai, đến lương đình ngoài Quần Phương Quán ở thành Lâm An赴约.'
+5856	sai số dòng	'昔日纵横九江的悍勇水寨\n今日被你玩弄在股掌之间\n夕阳西下，波翻浪卷\n定风波沉默不语，只道是技不如人\n然而他们此刻的失败，早在违背劫富济贫之誓时\n就已经完全注定……'	'Thủy trại hung hãn từng tung hoành Cửu Giang, hôm nay bị ngươi đùa bỡn trong lòng bàn tay\nHoàng hôn buông xuống, sóng gió cuộn trào\nĐịnh Phong Ba im lặng không nói, chỉ cho là kỹ không bằng người\nNhưng thất bại của họ lúc này, từ khi họ phản bội lời thề cướp của người giàu chia cho người nghèo\nđã hoàn toàn được định sẵn rồi...'
+5966	sai thẻ/placeholder	'此等机会实在千载难逢，但{MyFaction}最近派内事务实在繁杂，无法抽身前去，还望殿下赎罪。'	'Cơ hội thế này thật ngàn năm có một, nhưng dạo này việc vặt trong môn phái quá nhiều, không thể thoát thân đi được, mong điện hạ thứ tội.'
+6224	sai số dòng	'天下可以有一个玄门正宗\n却不能存在两个武林圣地\n道玄宗立派数百年的不败神话\n被快速崛起的你悄然刺破\n这个消息飞速流转，一瞬间就震惊了整个江湖……'	'Thiên hạ có thể có một chính tông huyền môn, nhưng không thể tồn tại hai thánh địa võ lâm\nHuyền thoại bất bại hàng trăm năm của Đạo Huyền Tông\nbị ngươi vụt lên nhanh chóng lặng lẽ đâm thủng\nTin tức này lan đi nhanh chóng, trong chớp mắt đã làm chấn động cả giang hồ...'
+9921	sai số dấu |	'使用后<color=#F7A337>铜钱</color>'	'CharPropName_SLG_R_SLGCoin|Sau khi dùng <color=#F7A337>đồng tiền</color>'
+9922	sai số dấu |	'使用后<color=#F7A338>冥思点</color>'	'CharPropName_SLG_R_SLGTribute|Sau khi dùng <color=#F7A338>minh tư điểm</color>'
+9923	sai số dấu |	'使用后<color=#F7A339>粮食</color>'	'CharPropName_SLG_R_SLGFood|Sau khi dùng <color=#F7A339>lương thực</color>'
+9924	sai số dấu |	'使用后<color=#F7A340>矿产</color>'	'CharPropName_SLG_R_SLGMine|Sau khi dùng <color=#F7A340>khoáng sản</color>'
+9925	sai số dấu |	'使用后<color=#F7A341>药材</color>'	'CharPropName_SLG_R_SLGDrug|Sau khi dùng <color=#F7A341>dược liệu</color>'
+9926	sai số dấu |	'使用后<color=#F7A342>木材</color>'	'CharPropName_SLG_R_SLGWood|Sau khi dùng <color=#F7A342>gỗ</color>'
+10468	còn chữ Hán	'格外沉重的神机战匣'	'ItemName_dlc赝品神机战匣|Thần Cơ Chiến Hạp bản giả nặng đến lạ thường'
+10524	sai số dấu |	'是否开始快速战斗？'	'DLCQuickBattleConfirm|Có bắt đầu chiến đấu nhanh không?'
+10596	sai số dấu |	'%lc%超出人数上限'	'UIPageJourneySelectMax|%lc% vượt quá giới hạn số người'
+10597	sai số dấu |	'%lc%队伍中需要有主角'	'UIPageJourneyNeedNpc|Trong đội %lc% cần có nhân vật chính'
+10679	sai số dấu |	'{0}正在行动'	'AiProgressText|{0} đang hành động'
+10809	sai số dấu |	'点数消耗：{0}点'	'UISlgPlayerCreateTip2|Điểm tiêu hao: {0} điểm'
+10811	sai số dấu |	'未分配点数：{0}点'	'UISlgPlayerCreateTip5|Điểm chưa phân phối: {0} điểm'
+10812	sai số dấu |	'%c%剩余点数不足'	'UISlgPlayerCreateTip6|%c% điểm còn lại không đủ'
+10813	sai số dấu |	'初始武功：{0}点'	'UISlgFactionCreate1|Võ công khởi đầu: {0} điểm'
+10814	sai số dấu |	'初始弟子：{0}点'	'UISlgFactionCreate2|Đệ tử khởi đầu: {0} điểm'
+10815	sai số dấu |	'初始资源：{0}点'	'UISlgFactionCreate3|Tài nguyên khởi đầu: {0} điểm'
+10816	sai số dấu |	'发展方向：{0}点'	'UISlgFactionCreate4|Hướng phát triển: {0} điểm'
+10823	còn chữ Hán	'将门派内的弟子移入驿所库内，且可以随时启用。\n注意：本月行动过的弟子无法休息。'	'DLCPageManage_休息|Chuyển đệ tử trong môn phái vào kho dịch sở, và có thể kích hoạt bất cứ lúc nào.\nLưu ý: đệ tử đã hành động trong tháng này không thể nghỉ ngơi.'
+10826	sai số dấu |	'是否删除{0}?\n注意此操作不可逆！'	'UIPageComprehendForgetFactionKungfuTip|Có xóa {0}?\nLưu ý thao tác này không thể hoàn tác!'
+10828	sai số dấu |	'%ls%{0}现已进入驿所\n可在驿所内操作加入门派'	'SlgNpcToStore|%ls%{0} đã vào dịch sở\nCó thể thao tác trong dịch sở để gia nhập môn phái'
+10830	sai số dấu |	'战斗开启后默认开启自动战斗'	'Dlc1SettingTitle_AutoBattleWhenStart|Mặc định bật tự động chiến đấu khi bắt đầu chiến đấu'
+10831	sai số dấu |	'战斗开始时内力持续显示'	'Dlc1SettingTitle_EpOnlyVisible|Hiển thị nội lực liên tục khi bắt đầu chiến đấu'
+10832	sai số dấu |	'战斗开启后生命持续显示'	'Dlc1SettingTitle_HpBarResident|Hiển thị sinh lực liên tục khi bật chiến đấu'
+10836	sai số dấu |	'%lc%该武功已领悟'	'UIPageComprehendReadKungfuGrayTips|%lc% võ công này đã được lĩnh ngộ'
+10837	sai số dấu |	'%lc%未达到领悟条件'	'UIPageComprehendUnlockKungfuGrayTips|%lc% chưa đạt điều kiện lĩnh ngộ'
+10838	sai số dấu |	'启用扩展包“新颜绘梦”立绘形象'	'Dlc1SettingTitle_ShowDlc3Painting|Bật hình tượng tranh nhân vật của gói mở rộng "Tân Nhan Hội Mộng"'
+10839	sai số dấu |	'点击“执行”后需要再次确认'	'Dlc1SettingTitle_Dlc1ActionConfirmTips|Sau khi nhấn "Thực hiện" cần xác nhận thêm lần nữa'
+10956	còn chữ Hán	'九黎部落守卫（弱）'	'CharaName_九黎部落守卫（弱）|Vệ binh bộ lạc Cửu Lê (yếu)'
+10957	còn chữ Hán	'九黎部落守卫（中）'	'CharaName_九黎部落守卫（中）|Vệ binh bộ lạc Cửu Lê (vừa)'
+10958	còn chữ Hán	'九黎部落守卫（强）'	'CharaName_九黎部落守卫（强）|Vệ binh bộ lạc Cửu Lê (mạnh)'
+10959	còn chữ Hán	'九江水寨守卫（弱）'	'CharaName_九江水寨守卫（弱）|Vệ binh Cửu Giang Thủy Trại (yếu)'
+10960	còn chữ Hán	'九江水寨守卫（中）'	'CharaName_九江水寨守卫（中）|Vệ binh Cửu Giang Thủy Trại (vừa)'
+10961	còn chữ Hán	'九江水寨守卫（强）'	'CharaName_九江水寨守卫（强）|Vệ binh Cửu Giang Thủy Trại (mạnh)'
+10965	còn chữ Hán	'万兽山庄守卫（弱）'	'CharaName_万兽山庄守卫（弱）|Vệ binh Vạn Thú Sơn Trang (yếu)'
+10966	còn chữ Hán	'万兽山庄守卫（中）'	'CharaName_万兽山庄守卫（中）|Vệ binh Vạn Thú Sơn Trang (vừa)'
+10967	còn chữ Hán	'万兽山庄守卫（强）'	'CharaName_万兽山庄守卫（强）|Vệ binh Vạn Thú Sơn Trang (mạnh)'
+10974	còn chữ Hán	'虎威镖局守卫（弱）'	'CharaName_虎威镖局守卫（弱）|Vệ binh Hổ Uy tiêu cục (yếu)'
+10975	còn chữ Hán	'虎威镖局守卫（中）'	'CharaName_虎威镖局守卫（中）|Vệ binh Hổ Uy tiêu cục (vừa)'
+10976	còn chữ Hán	'虎威镖局守卫（强）'	'CharaName_虎威镖局守卫（强）|Vệ binh Hổ Uy tiêu cục (mạnh)'
+10980	còn chữ Hán	'琅琊剑阁守卫（弱）'	'CharaName_琅琊剑阁守卫（弱）|Vệ binh Lang Gia Kiếm Các (yếu)'
+11589	sai số dòng	'九九重阳\nVan尔一啸\n212\nAgan\nAmiz\nAngel LuvSic.\nBeyox\nblank\nblankws\nChips ahoy\nCstloH\nFan\nGrow again\nJoe\nKei\nL\nOP\nPanacea\nsyy\ntlovez\nyelan\n阿米巴虫\n阿叹\n阿钊钊钊\n敖天99\n不倒的木偶\n常悟心\n陈星\n陈子游\n大金橙\n等风来\n点\n东方该\n東君（\n肚\n端寤\n否极泰来\n格鲁特\n公子玄\n哈喇子精星星\n行将就木\n红娘·墨小西\n花见\n渐行渐远渐无书\n江上弄笛_\n金人玉\n橘生淮南\n快看我烧起来了\n拉默默\n蓝乐乐\n李佳泰\n李竣功\n两儀Ryo\n琉球的哀华\n陆陆侠\n陆奕辰myj\n马屁公园\n猫头狂揉\n毛豆王\n毛乙俊\n梦\n秒针\n摩拉克星\n乃琳爱你哟\n奈何桥卖豆浆\n楠橙与秋霞\n三金\n傻不啦畅\n少侠王平知\n十四先生\n水云浩淼\n嗣音。\n苏弦\n随性\n孙艺源\n涛声依旧\n田肖洛\n焞哑\n王仲霖\n王梓谕\n温良。\n伍迪\n悟空的狗\n夏天不雨\n蠢忧忧\n小p\n小路\n小星星\n小越越\n新泡峰波丁云龙\n虚佑\n许许\n钥匙链\n楪祈\n渝晚\n原以为\n招财进宝\n照章纳税\n支小白\n重感情\n紫妹千碎\nヾ(*´∀｀*)5678iu67Iﾉだよ\n葛林\n李阔\n尚天赐\nZhen Hui\nAvalonian\n虎牙直播'	'Cửu Cửu Trùng Dương\nVan Nhĩ Nhất Khiếu\n212\nAgan\nAmiz\nAngel LuvSic.\nBeyox\nblank\nblankws\nChips ahoy\nCstloH\nFan\nGrow again\nJoe\nKei\nL\nOP\nPanacea\nsyy\ntlovez\nyelan\nA Mễ Ba Trùng\nA Thán\nA Chiêu Chiêu Chiêu\nNgao Thiên 99\nBất Đảo Mộc Ngẫu\nThường Ngộ Tâm\nTrần Tinh\nTrần Tử Du\nĐại Kim Cam\nĐẳng Phong Lai\nĐiểm\nĐông Phương Cai\nĐông Quân（\nĐỗ\nĐoan Ngột\nPhủ Cực Thái Lai\nCách Lỗ Đặc\nCông Tử Huyền\nHa Lạt Tử Tinh Tinh Tinh\nHành Tương Tựu Mộc\nHồng Nương·Mặc Tiểu Tây\nHoa Kiến\nTiệm Hành Tiệm Viễn Tiệm Vô Thư\nGiang Thượng Lộng Địch_\nKim Nhân Ngọc\nQuất Sinh Hoài Nam\nMau nhìn ta cháy lên rồi\nLạp Mặc Mặc\nLam Lạc Lạc\nLý Giai Thái\nLý Tuấn Công\nLưỡng Nghi Ryo\nLưu Cầu Đích Ai Hoa\nLục Lục Hiệp\nLục Dịch Thần myj\nMã Thí Công Viên\nMiêu Đầu Cuồng Nhu\nMao Đậu Vương\nMao Ất Tuấn\nMộng\nMiểu Châm\nMa La Khắc Tinh\nNãi Lâm Ái Nhĩ Dô\nNại Hà Kiều Mại Đậu Tương\nNam Cam Dữ Thu Hà\nTam Kim\nSá Bất Lạp Sướng\nThiếu hiệp Vương Bình Tri\nThập Tứ tiên sinh\nThủy Vân Hạo Miểu\nTự Âm.\nTô Huyền\nTùy Tính\nTôn Nghệ Nguyên\nĐào Thanh Y Cựu\nĐiền Tiêu Lạc\nThôn Á\nVương Trọng Lâm\nVương Tử Dụ\nÔn Lương.\nNgũ Địch\nChó của Ngộ Không\nHạ Thiên Bất Vũ\nXuẩn Ưu Ưu\nTiểu p\nTiểu Lộ\nTiểu Tinh Tinh\nTiểu Việt Việt\nTân Bào Phong Ba Đinh Vân Long\nHư Hựu\nHứa Hứa\nChìa Khóa Liên\nDiệp Kỳ\nDu Vãn\nNguyên Dĩ Vi\nChiêu Tài Tiến Bảo\nChiếu Chương Nạp Thuế\nChi Tiểu Bạch\nTrọng Cảm Tình\nTử Muội Thiên Toái\nヾ(*´∀｀*)5678iu67Iﾉだよ\nCát Lâm\nLý Khoát\nThượng Thiên Tứ\nZhen Hui\nAvalon\nian\nHổ Nha Trực Tiếp'
+12207	sai số dòng	'控制器已断开！'	'Tay cầm\nđã ngắt kết nối!'
+13105	còn chữ Hán	'配合演戏。<color=#097a76>（口才达到3级融会贯通）</color>'	'Phối hợp diễn kịch.<color=#097a76>(Khẩu tài đạt cấp 3 融会贯通)</color>'
+13531	sai thẻ/placeholder	'没有能在时效\\n内找到\\n通缉目标，看来只能放了！'	'Không tìm được mục tiêu truy nã\ntrong thời hạn\nxem ra đành thả thôi!'
+13531	sai thẻ/placeholder	'没有能在时效\\n内找到\\n通缉目标，看来只能放了！'	'Không tìm được mục tiêu truy nã trong thời hạn\nxem ra đành thả thôi!'
+14009	sai số dòng	'<color=#c44b0e>退出燕子窝</color>并不是什么难事，不过我劝你还是考虑清楚再来找我。'	'<color=#c44b0e>Rời Yến Tử Oa</color> không phải chuyện khó\n, nhưng ta khuyên ngươi nên nghĩ kỹ rồi hãy đến tìm ta.'
+13531	sai thẻ/placeholder	'没有能在时效\\n内找到\\n通缉目标，看来只能放了！'	'Không tìm được mục tiêu truy nã\ntrong thời hạn\nxem ra đành thả thôi!'
+14009	sai thẻ/placeholder	'<color=#c44b0e>退出燕子窝</color>并不是什么难事，不过我劝你还是考虑清楚再来找我。'	'Rời Yến Tử Oa không phải chuyện khó, nhưng ta khuyên ngươi nên nghĩ kỹ rồi hãy đến tìm ta.'
+13531	sai thẻ/placeholder	'没有能在时效\\n内找到\\n通缉目标，看来只能放了！'	'Không tìm được mục tiêu truy nã\ntrong thời hạn\nxem ra đành thả thôi!'
+14009	sai thẻ/placeholder	'<color=#c44b0e>退出燕子窝</color>并不是什么难事，不过我劝你还是考虑清楚再来找我。'	'Rời Yến Tử Oa không phải chuyện khó, nhưng ta khuyên ngươi nên nghĩ kỹ rồi hãy đến tìm ta.'
+14936	sai số dòng	'既是无心之言，老道不予追究。\n少年人，你要好自为之。'	'Đã là lời vô tâm, lão đạo không truy cứu. Thiếu niên, ngươi hãy tự giữ mình.'
+15010	sai số dòng	'早说过你这真武剑阵只能唬住那些不入流的家伙。\n但要真是来个高手，反倒是处处掣肘，几百条命都不够你丢的！'	'Ta đã nói từ lâu, Chân Võ kiếm trận của ngươi chỉ dọa được những kẻ không vào nổi bậc nhập lưu. Nhưng nếu thật sự gặp cao thủ, thì sẽ chỗ nào cũng bị kìm kẹp, mấy trăm mạng cũng không đủ cho ngươi mất!'
+14931	thiếu id	'本门虽说来去自如，但门规森严，你若无法交还<color=#097a76>太极玉佩</color>也可。'	None
+14932	thiếu id	'你与我宗关系将会降低！'	None
+14933	thiếu id	'心意已决！<color=#097a76>（与道玄宗关系降至-20）</color>'	None
+14934	thiếu id	'道玄宗开宗立派数百载，所逢大灾小难不计其数。\n你不是第一个口出狂言之辈，也绝不是最后一个！'	None
+14935	thiếu id	'剿灭道玄宗！<color=#c44b0e>（直接开战）</color>'	None
+14937	thiếu id	'老道今日要大开眼界，尔等究竟有何本事，竟敢妄言剿灭我道玄宗！'	None
+14938	thiếu id	'{PlayerName}，我无法认同你的做法。\n今日，你与道玄宗为敌便是与我为敌！'	None
+14939	thiếu id	'小子，本道爷还真瞧不出你竟然是这种人。\n既然你走到现在这一步，本道爷只能与你势不两立了！'	None
+14940	thiếu id	'这里曾经是香火旺盛之地，\n是妙法修行之所，\n是无数人敬重而向往的武林圣地，\n是立派数百年的不败神话。\n此刻你浑身的血液逐渐躁动起来，\n这一次，你颠覆了江湖的认知，击溃了不败神话！\n一道青烟袅袅飘上云霄，\n代表道玄宗的存在已经成为过往。\n今日的战绩，必将一代代传承下去……'	None
+14941	thiếu id	'<size=250%><color=#E3170D>道玄宗，覆灭！</color></size>'	None
+14942	thiếu id	'太强了，三十六计走为上策！'	None
+14943	thiếu id	'这里是本门弟子休息之处，请留步！'	None
+14944	thiếu id	'请留步！'	None
+14945	thiếu id	'这里是道玄宗禁地，非本门弟子不得擅入！'	None
+14946	thiếu id	'师弟留步！'	None
+14947	thiếu id	'未得掌教许可，任何弟子不得擅入摘星阁。'	None
+14989	thiếu id	'道长，你们这是在操练什么武功？'	None
+14990	thiếu id	'这是本门镇派剑阵，名为真武剑阵，脱胎自北斗七星。\n剑阵一旦运转相生相克，相当于数位武学高手共同出手。'	None
+14991	thiếu id	'怎么才能有幸见识到这门剑阵呢？'	None
+14992	thiếu id	'剑阵威力颇大，只有在门派生死存亡之际才会施展，平时只会用于本门弟子试炼之用。'	None
+14993	thiếu id	'此剑阵是本门不传之秘，你就不要枉费心机打探虚实了。'	None
+14994	thiếu id	'师兄，你们这是在操练什么武功？'	None
+14995	thiếu id	'你确定要领教这门剑阵的威力？'	None
+14996	thiếu id	'真能如愿吗？那是求之不得！'	None
+14997	thiếu id	'此剑阵威力颇大，你打算挑战几成威力的剑阵呢？'	None
+14998	thiếu id	'三成威力。<color=#097a76>（体力20，特定战斗）</color>'	None
+14999	thiếu id	'五成威力。<color=#097a76>（体力20，特定战斗）</color>'	None
+15000	thiếu id	'七成威力。<color=#097a76>（体力20，特定战斗）</color>'	None
+15001	thiếu id	'十成威力。<color=#097a76>（体力20，特定战斗）</color>'	None
+15002	thiếu id	'想不到师弟竟能攻破三成威力的真武剑阵！'	None
+15003	thiếu id	'真武剑阵凝聚了数位前辈的心血，即便是三成威力，其威力也是不容小觑的。'	None
+15004	thiếu id	'想不到师弟竟能攻破五成威力的真武剑阵！'	None
+15005	thiếu id	'真武剑阵凝聚了数位前辈的心血，即便是五成威力，其威力也是不容小觑的。'	None
+15006	thiếu id	'想不到师弟竟能攻破七成威力的真武剑阵！'	None
+15007	thiếu id	'真武剑阵凝聚了数位前辈的心血，即便是七成威力，其威力也是不容小觑的。'	None
+15008	thiếu id	'怎么可能！\n名震天下的真武剑阵怎么可能如此不堪一击！'	None
+15009	thiếu id	'你这个榆木脑袋，真是让人看着着急！'	None
+15011	thiếu id	'咱们门派真正的杀招是摘星阁里的星宿大阵，所谓的真武剑阵在星宿大阵面前根本不值一提。'	None
+15012	thiếu id	'{PlayerSurName}小子，你倒是给本道爷带来不少惊喜呀。\n年纪轻轻就看出这剑阵的弱点，将来早晚能赶超本道爷。'	None
+15013	thiếu id	'来来来，本道爷这本《太极玄》心法就传给你了！\n你可得好好练啊，要不然出去打输了人家说是本道爷的心法不够厉害。'	None
+15014	thiếu id	'哦对，这事你得瞒着你师父，要不然他又得跟我唠叨，烦得要死。'	None
+15015	thiếu id	'多谢师叔传授上乘内功！'	None
+15016	thiếu id	'多谢师弟帮我磨练这些布阵弟子，我在其中也受益良多。假以时日定当能重现真武剑阵往日荣光。'	None
+15017	thiếu id	'真武剑阵十成功力威力颇大，你应付不了是情理之中的事情。'	None
+15018	thiếu id	'<size=200%>布阵！</size>'	None
+15019	thiếu id	'<size=200%>是！</size>'	None
+15020	thiếu id	'<size=200%>摇光！</size>'	None
+15021	thiếu id	'<size=200%>开阳！</size>'	None
+15022	thiếu id	'<size=200%>玉衡！</size>'	None
+15023	thiếu id	'<size=200%>天权！</size>'	None
+15024	thiếu id	'<size=200%>天玑！</size>'	None
+15025	thiếu id	'<size=200%>天璇！</size>'	None
+15026	thiếu id	'<size=200%>天枢！</size>'	None
+15027	thiếu id	'<size=200%>阵成！</size>'	None
+15028	thiếu id	'师弟可是要再来试试这剑阵的威力？'	None
+15029	thiếu id	'你已经青出于蓝，以后不必再找我切磋了。'	None
+15030	thiếu id	'你想要我用几成功力跟你切磋呢？'	None
+15031	thiếu id	'一成功力。<color=#097a76>（体力10，特定战斗）</color>'	None
+15042	sai thẻ/placeholder	'硬闯！<color=#097a76>（直接开战）</color>'	'Xông thẳng vào! <color=#c44b0e>(khai chiến trực tiếp)</color>'
+15359	sai số dấu |	'你，{PlayerName}，成为数十年后的新任武林盟主。'	'end005_1|Ngươi, {PlayerName}, trở thành tân minh chủ võ lâm sau mấy chục năm.'
+15360	sai số dấu |	'此刻的你，意气风发，登高一呼应者云集。'	'end005_2|Lúc này ngươi phong thái hăng hái, một tiếng hô cao liền có vô số người hưởng ứng.'
+15361	sai số dấu |	'风光的背后，你将承担更多的责任。'	'end005_3|Đằng sau vinh quang, ngươi sẽ phải gánh vác trách nhiệm lớn hơn.'
+15362	sai số dấu |	'从此，你领袖群侠将这动荡不安的世道，拨乱反正。'	'end005_4|Từ đây, ngươi dẫn dắt quần hùng chấn chỉnh thế đạo đang xáo động này, vãn hồi trật tự.'
+15363	sai số dấu |	'来得好快！'	'syy_yanchu_2|Đến nhanh thật!'
+15364	sai số dấu |	'我神捕门办案，还没有失手的时候！'	'syy_yanchu_3|Thần Bổ Môn ta phá án, chưa từng có lúc thất thủ!'
+15365	sai số dấu |	'呵？'	'syy_yanchu_4|Hừ?'
+15366	sai số dấu |	'大名鼎鼎的神捕门捕头，到底不过是纸老虎罢了！'	'syy_yanchu_5|Bộ đầu lừng danh của Thần Bổ Môn, rốt cuộc cũng chỉ là hổ giấy!'
+15367	sai số dấu |	'浣纱！'	'syy_yanchu_6|Hoán Sa!'
+15368	sai số dấu |	'游龙！'	'syy_yanchu_7|Du Long!'
+15369	sai số dấu |	'疾风刺！'	'syy_yanchu_8|Tật Phong Thứ!'
+15370	sai số dấu |	'破空梭！'	'syy_yanchu_9|Phá Không Thoa!'
+15371	sai số dấu |	'好险！'	'syy_yanchu_10|Nguy hiểm thật!'
+15372	sai số dấu |	'额！？偏偏这个时候……'	'syy_yanchu_11|Ơ!? Đúng lúc này sao...'
+15373	sai số dấu |	'嗯？机会！'	'syy_yanchu_12|Hử? Cơ hội!'
+15374	sai số dấu |	'得再快点！'	'syy_yanchu_13|Phải nhanh hơn nữa!'
+15375	sai số dấu |	'没路了！'	'syy_yanchu_14|Hết đường rồi!'
+15376	sai số dấu |	'施主请回吧，本门暂时不接受俗家弟子。'	'cannot-join_1_1|Thí chủ xin trở về, bổn môn tạm thời không thu đệ tử thế tục.'
+15377	sai số dấu |	'本馆暂时还不想新增弟子。'	'cannot-join_2_1|Bổn quán tạm thời không muốn thu thêm đệ tử.'
+15378	sai số dấu |	'本寨暂时还不想新增弟子。'	'cannot-join_3_1|Bổn trại tạm thời không muốn thu thêm đệ tử.'
+15379	sai số dấu |	'本门暂时还不想新增弟子。'	'cannot-join_4_1|Bổn môn tạm thời không muốn thu thêm đệ tử.'
+15380	sai số dấu |	'镖局目前不缺人手。'	'cannot-join_5_1|Tiêu cục hiện không thiếu người.'
+15382	sai số dấu |	'城外流民营食物短缺，已有人因饥饿而死。凡我山寨弟子需尽快进城采购粮食，交付流民营以解燃眉之急。'	'XS1200-1_log_start|Trại lưu dân ngoài thành thiếu lương thực, đã có người chết đói. Đệ tử sơn trại cần nhanh chóng vào thành mua lương thực, giao cho trại lưu dân để giải cơn khát cấp bách.'
+15383	sai số dấu |	'采购稻米5份、面粉5份，可以在各大城镇的杂货店中购买。'	'XS1200-1_log_1|Mua 5 phần gạo, 5 phần bột mì, có thể mua ở các tiệm tạp hóa trong các thị trấn lớn.'
+15384	sai số dấu |	'把粮食送往襄樊地区的流民营。'	'XS1200-1_log_2|Đem lương thực đến trại lưu dân khu vực Tương Phàn.'
+15042	thiếu id	'硬闯！<color=#097a76>（直接开战）</color>'	None
+15359	thiếu id	'你，{PlayerName}，成为数十年后的新任武林盟主。'	None
+15360	thiếu id	'此刻的你，意气风发，登高一呼应者云集。'	None
+15361	thiếu id	'风光的背后，你将承担更多的责任。'	None
+15362	thiếu id	'从此，你领袖群侠将这动荡不安的世道，拨乱反正。'	None
+15363	thiếu id	'来得好快！'	None
+15364	thiếu id	'我神捕门办案，还没有失手的时候！'	None
+15365	thiếu id	'呵？'	None
+15366	thiếu id	'大名鼎鼎的神捕门捕头，到底不过是纸老虎罢了！'	None
+15367	thiếu id	'浣纱！'	None
+15368	thiếu id	'游龙！'	None
+15369	thiếu id	'疾风刺！'	None
+15370	thiếu id	'破空梭！'	None
+15371	thiếu id	'好险！'	None
+15372	thiếu id	'额！？偏偏这个时候……'	None
+15373	thiếu id	'嗯？机会！'	None
+15374	thiếu id	'得再快点！'	None
+15375	thiếu id	'没路了！'	None
+15376	thiếu id	'施主请回吧，本门暂时不接受俗家弟子。'	None
+15377	thiếu id	'本馆暂时还不想新增弟子。'	None
+15378	thiếu id	'本寨暂时还不想新增弟子。'	None
+15379	thiếu id	'本门暂时还不想新增弟子。'	None
+15380	thiếu id	'镖局目前不缺人手。'	None
+15382	thiếu id	'城外流民营食物短缺，已有人因饥饿而死。凡我山寨弟子需尽快进城采购粮食，交付流民营以解燃眉之急。'	None
+15383	thiếu id	'采购稻米5份、面粉5份，可以在各大城镇的杂货店中购买。'	None
+15384	thiếu id	'把粮食送往襄樊地区的流民营。'	None
+15419	sai số dòng	'这狗官的一条命应该抵不过被他迫害过的多条性命。\n让他死得这么痛快，简直是太便宜他了。'	'Mạng của tên quan chó này không đủ đền cho nhiều mạng người bị hắn hãm hại. Để hắn chết thoải mái như vậy, thật là quá hời cho hắn.'
+15545	sai thẻ/placeholder	'为救出燕子窝弟子，已经{TagNum:大梁救燕子窝}次大闹大梁城牢房。'	'Để cứu đệ tử Yến Tử Oa, đã {TagNum:đại náo ngục thành Đại Lương} lần.'
+15546	sai thẻ/placeholder	'为救出燕子窝弟子，已经{TagNum:神捕门救燕子窝}次大闹神捕门牢房。'	'Để cứu đệ tử Yến Tử Oa, đã {TagNum:đại náo ngục Thần Bổ Môn} lần.'
+15545	sai thẻ/placeholder	'为救出燕子窝弟子，已经{TagNum:大梁救燕子窝}次大闹大梁城牢房。'	'Để cứu đệ tử Yến Tử Oa, đã {TagNum:đại náo ngục thành Đại Lương} lần.'
+15546	sai thẻ/placeholder	'为救出燕子窝弟子，已经{TagNum:神捕门救燕子窝}次大闹神捕门牢房。'	'Để cứu đệ tử Yến Tử Oa, đã {TagNum:đại náo ngục Thần Bổ Môn} lần.'
+15571	sai thẻ/placeholder	'你已参与了{TagNum:神捕门巡逻}次神捕门巡逻。'	'Ngươi đã tham gia {TagNum:tuần tra Thần Bổ Môn} lần tuần tra Thần Bổ Môn.'
+15586	sai thẻ/placeholder	'你已参与了{TagNum:神捕门巡城}次大梁城巡城。'	'Ngươi đã tham gia {TagNum:tuần thành Thần Bổ Môn} lần tuần thành Đại Lương.'
+15597	còn chữ Hán	'神捕门都是废物、饭桶|衙门那帮家伙也是吃干饭的|兄弟们干了这么多票居然没事儿|这大梁城真是富得流油|今天干完这一票一定要去玩玩|兄弟们待我前面探探路'	'NpcMumble_XS2040-2_蒙面人1_Roaming|Thần Bổ Môn toàn là phế vật, túi cơm|Nha môn bọn kia cũng chỉ là ăn không ngồi rồi|Anh em làm ngần này phi vụ mà vẫn chẳng sao|Đại Lương thành này đúng là giàu chảy mỡ|Hôm nay xong phi vụ này nhất định phải đi chơi cho đã|Anh em để ta đi dò đường phía trước'
+15601	sai thẻ/placeholder	'已参与{TagNum:中州剿匪}次在中州地区清剿流寇。'	'Đã tham gia {TagNum:quét phỉ Trung Châu} lần quét phỉ ở vùng Trung Châu.'
+15545	thiếu id	'为救出燕子窝弟子，已经{TagNum:大梁救燕子窝}次大闹大梁城牢房。'	None
+15546	thiếu id	'为救出燕子窝弟子，已经{TagNum:神捕门救燕子窝}次大闹神捕门牢房。'	None
+15571	thiếu id	'你已参与了{TagNum:神捕门巡逻}次神捕门巡逻。'	None
+15586	thiếu id	'你已参与了{TagNum:神捕门巡城}次大梁城巡城。'	None
+15597	thiếu id	'神捕门都是废物、饭桶|衙门那帮家伙也是吃干饭的|兄弟们干了这么多票居然没事儿|这大梁城真是富得流油|今天干完这一票一定要去玩玩|兄弟们待我前面探探路'	None
+15601	thiếu id	'已参与{TagNum:中州剿匪}次在中州地区清剿流寇。'	None
+43923	sai số dòng	'我和你不一样，我无门无派的，只会点三脚猫功夫\n万一他缓过劲来，挣脱了束缚，我可没本事对付他！'	'Ta khác ngươi, ta vô môn vô phái,\nchỉ biết vài chiêu mèo cào.\nLỡ hắn hồi sức, thoát khỏi trói buộc, ta cũng không có bản lĩnh đối phó hắn!'
+43933	sai số dòng	'可别把我当做初出江湖的菜鸟。\n当年我闯荡江湖时，你还在蹲马步呢。'	'Đừng coi ta là tay mơ mới ra giang hồ. Năm xưa lúc ta lăn lộn giang hồ, ngươi còn đang tập đứng tấn kia kìa.'
+43934	sai số dòng	'我厌倦了江湖上的打打杀杀，才来到这里隐居。\n碰到你们这些三脚猫本事的小虾米，忍不住想逗逗你们。'	'Ta chán cảnh đao quang kiếm ảnh chốn giang hồ nên mới đến đây ẩn cư. Gặp mấy kẻ tài mọn như các ngươi, không nhịn được muốn trêu chọc một phen.'
+43959	sai số dòng	'神捕门……\n莫非我无意间得罪了一个大门派！'	'Thần Bổ Môn…… chẳng lẽ ta vô tình đắc tội với một đại môn phái!'
+44049	sai số dòng	'等我把伤养好就离开这里，留她自生自灭，看她还怎么硬气！'	'Đợi ta dưỡng xong vết thương sẽ rời khỏi đây,\nbỏ nàng ở đây tự sinh tự diệt, xem nàng còn cứng miệng được không!'
+44057	sai số dòng	'燕子窝的女飞贼……\n也不像有三头六臂的样子，真的很厉害吗？'	'Nữ phi tặc của Yến Tử Oa... trông cũng chẳng có ba đầu sáu tay, thật sự lợi hại đến thế sao?'
+22352	sai số dòng	'暂时哪也不想去。'	'Tạm thời chẳng muốn đi\nđâu cả.'
+22431	sai số dòng	'找背嵬军·主将报名参加军营小较。'	'\nTìm chủ tướng Bối Ngụy quân đăng ký tham gia tỉ thí trong doanh trại.'
+22508	sai số dòng	'<color=#c44b0e>3</color>天内消灭燕云铁军势力，救下叶元帅。（燕军残余势力位置可查看燕军布防图。）'	'Trong <color=#c44b0e>3</color> ngày, tiêu diệt thế lực Yến Vân Thiết Quân, cứu Diệp nguyên soái. (Vị trí tàn quân Yến\ncó thể xem trong bản bố phòng quân Yến.)'
+44217	sai số dòng	'没关系，等你想通了再来找我吧。\n到今日子时之前，我一直在这里等你。'	'Không sao, đợi ngươi nghĩ kỹ rồi hãy đến tìm ta. Đến giờ Tý hôm nay, ta vẫn đợi ngươi ở đây.'
+44485	sai thẻ/placeholder	'你并不觉得你此刻的选择会导致怎么样的后果。\n毕竟如此重大的抉择，吕文桓怎会全听信你一个人？\n但你不知道的是，说者无心听者有意。\n你的选择被有心之人牢牢记下……'	'Ngươi không cảm thấy lựa chọn của mình lúc này sẽ dẫn đến hậu quả thế nào.\\nDẫu sao quyết định trọng đại như vậy, Lữ Văn Hoàn sao có thể nghe theo mỗi mình ngươi?\\nNhưng điều ngươi không biết là: nói vô tâm, nghe hữu ý.\\nLựa chọn của ngươi đã bị kẻ có tâm ghi nhớ kỹ càng……'
+44526	sai thẻ/placeholder	'哼，虎落平阳还想逞威风吗。\n是时候叫世人知道本将军的厉害了！'	'Hừ, hổ rơi đồng bằng còn muốn làm càn sao.\\nĐã đến lúc để thiên hạ biết bổn tướng quân lợi hại!'
+44530	sai thẻ/placeholder	'好！\n本将军等着就是你这句话！'	'Được!\\nBổn tướng quân đợi chính câu nói này của ngươi!'
+44532	sai thẻ/placeholder	'本将军也是这个意思。\n一鼓作气再而衰三而竭，咱们正好磨磨他们的锐气。'	'Bổn tướng quân cũng có ý này.\\nMột hơi mà làm, lần hai thì yếu, lần ba thì kiệt, chúng ta vừa hay mài mòn nhuệ khí của chúng.'
+44535	sai thẻ/placeholder	'本将军自有主张。\n此等军国大事还不需要一个黄口小儿来提醒本将军。'	'Bổn tướng quân tự có chủ trương.\\nChuyện quân quốc đại sự này không cần một đứa trẻ miệng còn hôi sữa đến nhắc nhở bổn tướng quân.'
+44763	thiếu id	'我看你本事不弱，我们叶家军正在招募士兵，你若是有志从戎报国，可以来<color=#c44b0e>叶家军大营</color>报名参军。'	None
+24060	sai thẻ/placeholder	'在万兽山庄周围巡逻并清除埋伏的九黎部落族人。（剩余{TagNum:九黎部落埋伏万兽山庄}处）'	'Tuần tra quanh Vạn Thú Sơn Trang và dọn sạch tộc nhân Cửu Lê bộ lạc đang phục kích. (Còn {TagNum:Cửu Lê bộ lạc phục kích Vạn Thú Sơn Trang} chỗ)'
+32627	còn chữ Hán	'你什么时候演下一场？我一定给你捧场。嘿嘿嘿……'	'Khi nào diễn tiếp vậy? Ta nhất định sẽ捧场! Hì hì hì......'
+32737	sai thẻ/placeholder	'看来{PlayerSurName}施主已经弄到剑南烧春了，俺老孙的彩排准备也差不多了，{PlayerSurName}施主可是准备好彩排了？'	'Xem ra thí chủ {PlayerSurName} đã mua được Kiếm Nam Thiêu Xuân rồi, lão Tôn cũng chuẩn bị tổng duyệt gần xong, thí chủ đã sẵn sàng diễn tổng duyệt chưa?'
+35834	thiếu id	'烟昙应允了。但自从那次喝酒后，不到几日，烟昙开始吐血。找大夫问，说她身中暗毒，已入膏肓，时日无多。'	None
+35835	thiếu id	'我们不敢肯定……但估计是赖狗三做的……'	None
+35836	thiếu id	'这禽兽！我非杀了他不可！'	None
+35837	thiếu id	'翠玉，这个赖狗三平日都在哪？'	None
+35838	thiếu id	'这个赖狗三一般白天时候会在集市那里吃东西。'	None
+35839	thiếu id	'我知道那个人的长相，我和你一起去！'	None
+35840	thiếu id	'呸，我得不到的东西，谁也别想得到……'	None
+35841	thiếu id	'赖狗三！！'	None
+35842	thiếu id	'哎哟，这不是群芳馆的馆主吗？难道是要来赔偿你们家姑娘害我受惊吓一事？哼哼哼……'	None
+35843	thiếu id	'馆主亲自来赔偿我，我倒是可以考虑考虑……'	None
+35844	thiếu id	'你，你想做什么！'	None
+35845	thiếu id	'你敢动我？你不怕群芳馆出事吗？'	None
+35846	thiếu id	'你对我的姑娘下毒，我不替她出头，真当群芳馆人人可欺的？'	None
+35847	thiếu id	'可恶，真当我是吃素的不成？'	None
+35848	thiếu id	'稀奇了，群芳馆馆主不叫打手，而是亲自出来揍人？'	None
+35849	thiếu id	'这不是赖狗三吗？好，打死他！'	None
+35850	thiếu id	'{PlayerName}，把他的脸划花，再把这颗药塞他嘴里！'	None
+35852	thiếu id	'{yell}啊啊啊啊！我的脸！'	None
+35853	thiếu id	'当……当街打人了！'	None
+35854	thiếu id	'要不要报官？'	None
+35855	thiếu id	'你看打得是谁，叫好都来不及呢，报什么官？'	None
+35856	thiếu id	'我们什么都没看到，打什么人啊，是他自己走路撞到脸的。'	None
+35857	thiếu id	'对，是这样的，哈哈哈哈哈哈哈。'	None
+35858	thiếu id	'我留你几日命，让你活着爬回窝里，是让你那边的人看到，在群芳馆胡作非为的下场！'	None
+35859	thiếu id	'你大可向你的靠山哭鼻子去，我群芳馆必大门开迎！给我滚！'	None
+35860	thiếu id	'也算是出了口恶气……走吧，烟昙的毒才是要紧事呢……'	None
+35861	thiếu id	'公子这番义举将会昭告天下，震慑各路宵小。以后谁胆敢对天下的姑娘们干坏事，走在街市上可要小心他们的人头了。'	None
+35862	thiếu id	'你这样说得我好像是天下姑娘的保护者一样。'	None
+35863	thiếu id	'行了，别拍马屁了，说说烟昙的情况吧……'	None
+35864	thiếu id	'城中郎中看过了，毒已入膏肓，就连他的医术也无能为力。'	None
+35865	thiếu id	'烟昙说她已经认命了，但是她还有个最后的愿望。'	None
+35866	thiếu id	'还不必放弃希望……唉，她的愿望是什么？群芳馆会尽力满足她。'	None
+35867	thiếu id	'烟昙自知时日无多，又负情郎，自知和情郎无缘，但她不愿以满面疮痍时见他。'	None
+35868	thiếu id	'她说，若是能恢复容貌，见他最后一面，死也知足了。'	None
+35869	thiếu id	'真是坚强的小姑娘……不过这个心愿未免有点异想天开了。'	None
+35870	thiếu id	'也许我能找到方法。'	None
+35871	thiếu id	'真的吗？你真的能做到？'	None
+35872	thiếu id	'我姑且试试，也许说不定能解开她的毒呢。'	None
+35873	thiếu id	'太好了！我替烟昙谢谢你！'	None
+35874	thiếu id	'嗯……治病解毒，我需要找个<color=#c44b0e>医术高超的朋友</color>来帮忙，或者我自己有<color=#c44b0e>极高医术</color>也能独自诊断。'	None
+35875	thiếu id	'但是，最了解毒的人或许也有方法，如果有<color=#c44b0e>毒术高超的朋友</color>或许能给出建议，但我自己有<color=#c44b0e>极高毒术</color>也不必求人了。'	None
+35876	thiếu id	'但说到恢复容貌这么离奇的事情，或许只有<color=#c44b0e>蛊虫</color>可以解决，这可以问问精于此道的人，不过如果我<color=#c44b0e>捉虫技艺高，略通毒理</color>的话，或许我能找到合适的蛊虫。'	None
+35877	thiếu id	'若你或者你的朋友要面诊烟昙姑娘，可以来找我，我会安排烟昙在楼上候诊。'	None
+35878	thiếu id	'好，有劳翠玉姑娘了。'	None
+35879	thiếu id	'你要找烟昙姑娘面诊吗？不过我要先告知：严馆主不在场的情况下我可不能做主。'	None
+35880	thiếu id	'其实我……'	None
+35881	thiếu id	'对，我是来面诊烟昙的。<color=#097a76>（严如蕊随行）</color>'	None
+35882	thiếu id	'确定使用医术的治疗方法。<color=#097a76>（严如蕊随行）</color>'	None
+35883	thiếu id	'我还没有准备好。'	None
+35884	thiếu id	'少侠不必急于一次而成，你和烟昙见面不需花费银子，可以让你面诊多次，哈哈。'	None
+35885	thiếu id	'好的，我这就为你张罗，请稍等。'	None
+28698	sai số dòng	'光天化日你竟然敢动手行凶！\n好汉不吃眼前亏，你给我等着！\n今日且放过你，以后叫我遇到定然对你不客气！'	'Thanh thiên bạch nhật mà ngươi dám ra tay hành hung!\nNgười tốt không chịu thiệt trước mắt, ngươi cứ chờ đó! Hôm nay tạm tha cho ngươi, sau này gặp lại ta sẽ không khách khí với ngươi!'
+28736	sai thẻ/placeholder	'这100文虽说少了些，不过人不能太贪心，积少成多嘛。\n<color=#c44b0e>十二时辰</color>后等我的好消息吧。'	'100 văn này tuy hơi ít, nhưng người không nên quá tham, tích thiểu thành đa mà.\nMười hai canh giờ sau, cứ chờ tin tốt của ta nhé.'
+28740	sai thẻ/placeholder	'真是大魄力！\n少侠放心，这1贯钱交到我手里，保管叫它打着番得生钱。\n<color=#c44b0e>十二时辰</color>后等我的好消息吧。'	'Thật là có khí phách lớn!\nThiếu hiệp yên tâm, 1 quán tiền này giao cho ta, bảo đảm sẽ sinh sôi nảy nở.\nMười hai canh giờ sau, cứ chờ tin tốt của ta nhé.'
+28752	sai số dòng	'对对对，这就是我的包裹，\n看这里沉甸甸的宝贝银子可不就是我丢的嘛。\n嘿嘿，这下手头又宽裕啦。'	'Đúng đúng đúng, đây chính là gói đồ của ta!\nNhìn cục bạc nặng trịch bên trong, chẳng phải là của ta đánh rơi sao? Hề hề, lần này trong tay lại dư dả rồi.'
+28888	sai thẻ/placeholder	'莫非你有那通缉要犯的下落了？\n他<color=#c44b0e>是个光头出家人，腿上有刀伤</color>，可能躲在偏僻的地方。'	'Chẳng lẽ ngươi biết hành tung của tên phạm nhân truy nã đó rồi sao?\nHắn là một tăng nhân đầu trọc, trên chân có vết đao, có lẽ đang ẩn nấp ở nơi hẻo lánh.'
+29181	sai số dòng	'赚大了！小哥真是好运气，你投的10贯钱现在已经是15贯钱了，今后可不会在遇到这样的好机会了。'	'Lãi lớn rồi! Tiểu ca thật có vận may, 10 quán tiền ngươi đầu tư bây giờ đã thành 15 quán.\nSau này sẽ không gặp được cơ hội tốt như vậy nữa đâu.'
+29435	sai thẻ/placeholder	'我这<color=#c44b0e>七日断肠毒</color>的滋味如何呀？'	'Mùi vị của "Thất Nhật Đoạn Tràng Độc" này thế nào?'
+29466	sai thẻ/placeholder	'阿妹，看来你的<color=#c44b0e>软筋化骨散</color>没有任何效果啊？\n真是废物，这么点事也做不好。'	'Muội muội, xem ra "Nhuyễn Cân Hóa Cốt Tán" của muội chẳng có tác dụng gì nhỉ?\nĐúng là vô dụng, chuyện nhỏ thế này cũng làm không xong.'
+29466	sai thẻ/placeholder	'阿妹，看来你的<color=#c44b0e>软筋化骨散</color>没有任何效果啊？\n真是废物，这么点事也做不好。'	'Muội muội, xem ra "Nhuyễn Cân Hóa Cốt Tán" của muội chẳng có tác dụng gì nhỉ?\nĐúng là vô dụng, chuyện nhỏ thế này cũng làm không xong.'
+47156	sai thẻ/placeholder	'我的<color=#c44b0e>七日断肠蛊</color>，滋味如何啊？'	'Cổ Thất Nhật Đoạn Tràng của ta, mùi vị thế nào?'
+49289	sai số dòng	'只要是在巳时到酉时之内，都能来参加擂台。\n别忘了我跟你说的，对手只会越来越强，他们可不会慢慢等你的。'	'Chỉ cần trong khoảng giờ Tỵ đến giờ Dậu là có thể lên lôi đài.\nĐừng quên ta đã nói, đối thủ chỉ ngày càng mạnh, họ sẽ không đợi ngươi từ từ đâu.\n'
+49499	sai số dòng	'嘿，总要有个先来后到吧？\n这十贯钱是我们<color=#c44b0e>脏街</color>的，谁也拿不走！'	'Này, cũng phải có trước có sau chứ? Mười quan này là của <color=#c44b0e>Bẩn Nhai</color>, ai cũng đừng hòng mang đi!'
+49695	sai thẻ/placeholder	'粮仓时刻有人把守，但没有人见过可疑人员进出粮仓。\n换言之，犯人可能是<color=#c44b0e>随时进出粮仓也不会被注意的人</color>。'	'Kho lương lúc nào cũng có người canh giữ, nhưng không ai thấy kẻ khả nghi ra vào.\nNói cách khác, hung thủ có thể là kẻ ra vào kho lương lúc nào cũng không bị chú ý.'
+49697	sai số dòng	'考虑到他离开去茅房的时候也会安排人替他把守。\n情况只有可能是<color=#c44b0e>他在说谎</color>。'	'Hắn đi nhà xí thì cũng sẽ có người thay mình canh giữ. Vậy chỉ có thể là <color=#c44b0e>hắn đang nói dối</color>.'
+49865	sai số dòng	'你现在本事远超过我，和我切磋也不会有太多长进了。\n今后若想更进一步，只能去找找那些江湖高手切磋较量了。'	'Bây giờ bản lĩnh của ngươi đã vượt xa ta, luận bàn với ta cũng không tiến bộ được mấy. Sau này nếu muốn tiến xa hơn, chỉ có thể đi tìm các cao thủ giang hồ mà so tài.'
+50641	sai số dòng	'你是什么人？\n这丁家的大门岂是随便什么人都能进的？'	'Ngươi là ai? Cửa lớn nhà họ Đinh há là ai cũng vào được sao?'
+50763	sai số dòng	'承让了！\n这价值连城的宝贝……'	'Nhường rồi! Bảo vật giá trị liên thành này……'
+51104	sai số dòng	'夫君，怎么能带别的女人回家呢？\n莫非你忘记了爹爹的嘱咐？你莫要负了我们丁家啊！'	'Phu quân, sao có thể đưa đàn bà khác về nhà? Chẳng lẽ chàng quên lời dặn của cha ta sao? Chàng đừng phụ nhà họ Đinh chúng ta!'
+51108	sai số dòng	'夫君，出门在外怎么能没有钱呢？\n这些钱你收好，可不要乱花呦。'	'Phu quân, ra ngoài sao có thể không có tiền? Số tiền này chàng giữ lấy, đừng tiêu xài bừa bãi nhé.'
+53098	sai số dòng	'浪迹江湖十多年，我早已忘记本来名姓。\n你我萍水相逢，还是不要相互探听消息的好。'	'Lang bạt giang hồ hơn mười năm, ta đã quên mất họ tên vốn có. Ngươi và ta bèo nước gặp nhau, tốt nhất đừng dò hỏi tin tức của nhau.'
+53153	sai số dòng	'镇西关地处边陲，用于防范西南，关系社稷安危！\n你一个文不成武不就的江湖人，凭什么要本王为你网开一面。'	'Ải Trấn Tây đóng ở biên cương, dùng để phòng bị Tây Nam, liên quan đến an nguy xã tắc! Ngươi là một kẻ giang hồ chẳng văn chẳng võ, dựa vào đâu mà bản vương phải nể mặt ngươi mở đường?'
+53845	sai số dòng	'你跟着知府，来到了院试的考试场所。\n这房间十分狭窄，甚至伸不开手，你面前的唯有一方桌椅，和桌子上的答卷。'	'Ngươi theo tri phủ đến nơi thi viện. Căn phòng này cực kỳ chật hẹp, đến cả giơ tay cũng khó, trước mặt ngươi chỉ có một bộ bàn ghế và tờ đáp án trên bàn.'
+54016	sai thẻ/placeholder	'城里药铺的<color=#c44b0e>金疮药</color>就能治疗洒家这伤势，\n洒家腿脚不便又怕被仇人发现，只能拜托小兄弟帮我取来了。'	'Kim sang dược ở tiệm thuốc trong thành có thể chữa được vết thương này của ta,\nNhưng ta đi lại bất tiện, lại sợ bị cừu nhân phát hiện, chỉ đành nhờ tiểu huynh đệ đi lấy giúp.'
+54085	sai số dòng	'希望这笔钱没白花。\n小小年纪，你真有当奸商的资质。'	'Mong số tiền này không bỏ phí. Tuổi còn nhỏ mà ngươi đã có tư chất làm gian thương.'
+58610	sai thẻ/placeholder	'这……既然{PlayerSurName}少侠这么说了，那小女子谢过{PlayerSurName}少侠了。\n不过若是有食铁兽……'	'Này…… đã thiếu hiệp nói vậy, tiểu nữ tử xin cảm tạ thiếu hiệp trước.\nNhưng nếu có thú ăn sắt……'
+58627	sai thẻ/placeholder	'说得对……{PlayerSurName}兄，如此大恩，剑南铭刻于心！\n这本《天罡飞龙杖》是娘的此生绝学，今日便赠与{PlayerSurName}兄，以报{PlayerSurName}兄救命之恩！'	'Đúng vậy…… {PlayerSurName} huynh, đại ân này, Kiếm Nam khắc cốt ghi tâm!\nCuốn 《Thiên Cương Phi Long trượng》 này là tuyệt học cả đời của mẹ ta, hôm nay tặng cho {PlayerSurName} huynh, để báo đáp ân cứu mạng!'
+60134	sai số dòng	'我自然也不能免俗，在这样的环境中摸爬滚打着长大……\n或许早年夭折反倒是一种解脱。'	'Bản thân thiếp cũng không thoát khỏi điều đó, lăn lộn trong hoàn cảnh như vậy mà lớn lên…… Có lẽ chết yểu từ thuở nhỏ lại là một kiểu giải thoát.'
+60141	sai số dòng	'后来……\n我和其他被抓来的女孩一样，做得都是一些非常辛苦的杂役，清扫、洗衣、做饭等等。'	'Sau đó…… Ta cũng như những cô gái khác bị bắt đến, làm đủ loại tạp dịch rất vất vả, quét dọn, giặt giũ, nấu cơm, v.v.'
+60536	sai số dòng	'嗯？那是……\n那边似乎生起了一缕炊烟，那里之前有什么东西吗？'	'Hử? Kia là…… Bên kia hình như có làn khói bếp bốc lên, trước đó ở đó có thứ gì sao?'
+60578	sai số dòng	'哎，不服老不行了……\n想当年别说挂灯笼了，哪怕爬个城门都不在话下，唉……'	'Haiz, không phục già cũng không được…… Ngày xưa đừng nói treo đèn lồng, ngay cả trèo tường thành cũng chẳng thành vấn đề, haiz……'
+60775	sai số dòng	'哦对了，老汉就说有什么事忘了！\n老汉待会就把红纸给他抱过去！'	'À đúng rồi, lão phu cứ thấy quên chuyện gì đó! Lão phu lát nữa sẽ bưng giấy đỏ sang cho hắn!'
+60777	sai số dòng	'香吧，那可是今天早上刚从附近河里钓上来的鱼！\n做年夜饭可少不了鱼，年年有余嘛！'	'Thơm chứ, đó là cá vừa câu được từ con sông gần đây sáng nay! Làm cơm tất niên thì sao thiếu được cá, năm nào cũng có dư dả mà!'
+60921	sai số dòng	'哟，我家囡囡回来了！\n今年挺苦的吧，你看你都饿瘦了……'	'Ôi, con gái của mẹ về rồi! Năm nay chắc khổ lắm nhỉ, nhìn con gầy đi bao nhiêu rồi……'
+63114	sai số dòng	'单手刀、大胡子、脸上有疤、红色头巾……\n你就是吴六说的那壮汉吧！真是踏破铁鞋无觅处，居然让我撞见你了！'	'Đao một tay, râu quai nón, trên mặt có sẹo, khăn đỏ trên đầu…… Ngươi chính là tên đại hán mà Ngô Lục nói phải không! Đúng là tìm mãi không thấy, ai ngờ lại gặp được ngươi ở đây!'
+63370	sai số dòng	'声音……等等，你的脸和刺青……\n再兴，是你吗？！'	'Tiếng…… Khoan đã, khuôn mặt và hình xăm của ngươi…… Tái Hưng, có phải là ngươi không?!'
+64347	sai số dòng	'唉……接受感谢也够麻烦的……\n这里交给你了，我先闪人了。'	'Haiz…… Nhận lời cảm tạ cũng phiền phức…… Ở đây giao cho ngươi, ta chuồn trước đây.'
+64360	còn chữ Hán	'军爷，能通融通融吗？'	'Quân gia, có thể thông融 chút được không?'
+64498	sai số dấu |	'不行，哪怕降价也得把这些布料卖出去！\n我决定了，从今天开始，我的布料半价出售！'	'Không được, dù có hạ giá cũng phải bán hết số vải này!|Ta quyết định rồi, từ hôm nay trở đi, vải của ta bán nửa giá!'
+64503	sai số dấu |	'没礼貌，怎么能说我骗人呢！\n我猜猜，你是来找龙脉宝藏的吧？'	'Vô lễ, sao có thể nói ta lừa người chứ!|Để ta đoán xem, ngươi đến đây tìm kho báu long mạch đúng không?'
+64505	sai số dấu |	'你说得对，但你和别人不一样。\n我能看出，你之后不仅进去了藏宝地，还能平安出来！'	'Ngươi nói đúng, nhưng ngươi khác với người khác.|Ta thấy được, sau này ngươi không chỉ đi vào nơi cất kho báu, mà còn có thể bình an trở ra!'
+65014	sai số dấu |	'对啊！|当真是群雄聚首|的确千载难逢！|都是些英雄啊'	'Đúng vậy!\nQuả thật là quần hùng tụ họp\nQuả thật ngàn năm có một!\nĐều là những người anh hùng cả'
+65023	sai số dấu |	'这……|不好办啊……|也不知道秦叔宝会怎么做'	'Chuyện này……\nKhó xử quá……\nCũng không biết Tần Thúc Bảo sẽ làm thế nào'
+65027	sai số dấu |	'这单雄信说的不错！|那些兄弟真是自私'	'Đan Hùng Tín nói không sai!\nNhững huynh đệ đó thật là ích kỷ'
+65030	sai số dấu |	'好！|这才是好朋友！|真是义气！|令人佩服！'	'Hay!\nĐây mới là bạn tốt!\nThật là nghĩa khí!\nKhiến người khâm phục!'
+65032	sai số dấu |	'好！|说得不错啊！|下次也来听他说书吧。'	'Hay!\nNói hay lắm!\nLần sau cũng đến nghe hắn kể chuyện đi.'
+65043	sai số dấu |	'什么钱袋？——不对，我钱袋呢？！\n你什么时候拿走的……'	'Túi tiền gì chứ? —— Không đúng, túi tiền của ta đâu?!|Ngươi lấy đi từ lúc nào vậy……'
+65082	sai số dấu |	'只可惜时光蹉跎，如今这桃园尚在，友人却仍旧难觅……\n总之，二位年轻人若想效仿古人结义，便用老夫那片桃园吧。'	'Tiếc thay thời gian trôi qua, đào viên vẫn còn đó, nhưng bằng hữu thì vẫn khó tìm……|Tóm lại, hai vị tiểu huynh đệ nếu muốn bắt chước người xưa kết nghĩa, thì cứ dùng đào viên của lão phu đi.'
+67296	sai số dấu |	'老者掏出解药，给中毒的江湖人们服下。\n片刻之后，中毒的江湖人们便已无虞。'	'Lão già lấy thuốc giải ra, cho các hảo hán giang hồ trúng độc uống vào.|Chốc lát sau, các hảo hán trúng độc đã không còn gì đáng ngại.'
+67299	sai số dấu |	'老者拿出财物分给在场众人，又掏出解药，给中毒的江湖人们服下。\n片刻之后，中毒的江湖人们便已无虞。'	'Lão già lấy tài vật ra chia cho những người có mặt, rồi lại móc thuốc giải ra cho các hảo hán trúng độc uống vào.|Chốc lát sau, các hảo hán trúng độc đã không còn gì đáng ngại.'
+67308	sai số dấu |	'老者掏出解药，一瘸一拐地挪到江湖人们旁边，给他们服下。\n半个时辰之后，中毒的江湖人们便已无虞。'	'Lão già lấy thuốc giải ra, lết từng bước đến bên các hảo hán giang hồ, cho họ uống vào.|Nửa canh giờ sau, các hảo hán trúng độc đã không còn gì đáng ngại.'
+67323	sai số dấu |	'不然呢？咱们还要去论剑大会，总不能耽搁太久。\n况且他罪不至死，真给他扭送到衙门只怕也会这么判。'	'Vậy chứ sao? Chúng ta còn phải đi đại hội Luận Kiếm, không thể trì hoãn quá lâu.|Hơn nữa tội hắn chưa đến mức chết, thật sự giải hắn lên nha môn thì chắc cũng sẽ xử như vậy.'
+67515	sai số dấu |	'在扶摇子和各派掌门的安排下，江湖人们按照顺序开始了比武。\n比武一开始还像是乡间混混斗殴，乱打一通……\n但随着越来越多的侠士战败淘汰，比武也逐渐精彩起来。\n而到最后，击败了最后一位对手的，是一个熟悉的身影……'	'Dưới sự sắp xếp của Phù Diêu tử và các chưởng môn các phái, các hảo hán giang hồ theo thứ tự bắt đầu so tài.|Lúc mới bắt đầu, trận đấu còn như những cuộc ẩu đả giữa đám du côn ở thôn quê, đánh loạn xạ một trận……|Nhưng khi ngày càng nhiều hiệp sĩ thua trận bị loại, trận đấu cũng dần trở nên đặc sắc.|Và đến cuối cùng, người đánh bại đối thủ cuối cùng lại là một bóng dáng quen thuộc……'
+67515	sai số dấu |	'在扶摇子和各派掌门的安排下，江湖人们按照顺序开始了比武。\n比武一开始还像是乡间混混斗殴，乱打一通……\n但随着越来越多的侠士战败淘汰，比武也逐渐精彩起来。\n而到最后，击败了最后一位对手的，是一个熟悉的身影……'	'Dưới sự sắp xếp của Phù Diêu tử và các chưởng môn các phái, các hảo hán giang hồ theo thứ tự bắt đầu so tài.|Lúc mới bắt đầu, trận đấu còn như những cuộc ẩu đả giữa đám du côn ở thôn quê, đánh loạn xạ một trận……|Nhưng khi ngày càng nhiều hiệp sĩ thua trận bị loại, trận đấu cũng dần trở nên đặc sắc.|Và đến cuối cùng, người đánh bại đối thủ cuối cùng lại là một bóng dáng quen thuộc……'
+68741	sai thẻ/placeholder	'{PlayerSurName}大侠，人总得有个目的才能活下去，小老儿孤寡一人，已经没有别的目的了……'	'Đại hiệp, người ta phải có một mục đích mới sống nổi, lão già này cô đơn một mình, đã không còn mục đích nào khác……'
+68741	sai thẻ/placeholder	'{PlayerSurName}大侠，人总得有个目的才能活下去，小老儿孤寡一人，已经没有别的目的了……'	'Đại hiệp, người ta phải có một mục đích mới sống nổi, lão già này cô đơn một mình, đã không còn mục đích nào khác……'
+69132	sai số dòng	'在船舱中，你向众人解释了血罗刹的恢复武功的真相，武冢的情况，还编造了公孙晦的死法。\n听到武冢彻底锁死，唯一传人走火入魔死去。\n很多人嗟叹，更多的人眼中满是不甘和贪婪。\n你知道，蓬莱岛上还会流不少血。'	'Trong khoang thuyền, ngươi giải thích cho mọi người chân tướng việc Huyết La Sát khôi phục võ công, tình hình Võ Trủng, và còn bịa ra cái chết của Công Tôn Hối.\nNghe tin Võ Trủng hoàn toàn bị khóa chết, người truyền nhân duy nhất đã tẩu hỏa nhập ma mà chết, nhiều người thở dài, còn nhiều người trong mắt đầy không cam lòng và tham lam.\nNgươi biết rằng, trên đảo Bồng Lai còn sẽ đổ không ít máu.'
+69132	sai số dòng	'在船舱中，你向众人解释了血罗刹的恢复武功的真相，武冢的情况，还编造了公孙晦的死法。\n听到武冢彻底锁死，唯一传人走火入魔死去。\n很多人嗟叹，更多的人眼中满是不甘和贪婪。\n你知道，蓬莱岛上还会流不少血。'	'Trong khoang thuyền, ngươi giải thích cho mọi người chân tướng việc Huyết La Sát khôi phục võ công, tình hình Võ Trủng, và còn bịa ra cái chết của Công Tôn Hối.\nNghe tin Võ Trủng hoàn toàn bị khóa chết, người truyền nhân duy nhất đã tẩu hỏa nhập ma mà chết, nhiều người thở dài, còn nhiều người trong mắt đầy không cam lòng và tham lam.\nNgươi biết rằng, trên đảo Bồng Lai còn sẽ đổ không ít máu.'
+2615	sai thẻ/placeholder	'受到攻击时最终伤害减少15%。'	'Khi bị tấn công, <#29F161>sát thương cuối cùng giảm 15%</color>.'
+2615	sai thẻ/placeholder	'受到攻击时最终伤害减少15%。'	'Khi bị tấn công, <#29F161>sát thương cuối cùng giảm 15%</color>.'
+9918	sai thẻ/placeholder	'攻击时命中敌方对其<#29F161>减少800点集气值</color>。'	'Khi tấn công trúng địch, <#FE2929>giảm 800 điểm khí tụ</color> của hắn.'
+9918	sai thẻ/placeholder	'攻击时命中敌方对其<#29F161>减少800点集气值</color>。'	'Khi tấn công trúng địch, <#FE2929>giảm 800 điểm khí tụ</color> của hắn.'
+10617	sai thẻ/placeholder	'我们{0}答应与{1}进行贸易！'	'Môn phái chúng ta đồng ý giao thương với {1}!'
+10619	sai thẻ/placeholder	'我们{0}答应与{1}暂时停战！'	'Môn phái chúng ta đồng ý tạm ngừng chiến với {1}!'
+10620	sai thẻ/placeholder	'我们{0}拒绝与{1}和解，血战到底！'	'Môn phái chúng ta từ chối giảng hòa với {1}, quyết chiến đến cùng!'
+10621	sai thẻ/placeholder	'我们{0}答应与{1}进行结盟！'	'Môn phái chúng ta đồng ý kết minh với {1}!'
+10622	sai thẻ/placeholder	'我们{0}拒绝与{1}结盟，不好意思！'	'Môn phái chúng ta từ chối kết minh với {1}, xin lỗi!'
+10671	sai thẻ/placeholder	'第<color=#a94e37>{0}</color>轮比武即将开始。'	'Vòng {0} thi đấu võ đài sắp bắt đầu.'
+10674	sai thẻ/placeholder	'第<color=#a94e37>{0}</color>轮比武正式开始。'	'Vòng {0} thi đấu võ đài chính thức bắt đầu.'
+14974	sai số dòng	'不上贤，使民不争。\n不贵难得之货，使民不为盗。\n不见可欲，使民不乱。\n是以圣人之治也，\n虚其心，实其腹，弱其志，强其骨，恒使民无知无欲也。使夫知不敢弗为而已，则无不治矣。|天地不仁，以万物为刍狗。\n圣人不仁，以百姓为刍狗。\n谷神不死，是谓玄牝。\n玄牝之门，是谓天地之根。\n绵绵兮若存，用之不勤。|天长地久。\n天地之所以能长且久者，以其不自生也，故能长生。\n是以圣人退其身而身先，外其身而身存，不以其无私與，故能成其私。\n上善似水，水善利万物而有静，居众人之所恶，故几于道矣。\n居善地，心善渊，予善天，言善信，政善治，事善能，动善时。\n夫唯不争，故无尤。|宠辱若惊，贵大患若身。\n何谓宠辱若惊？\n宠之为下也，得之若惊，失之若惊，是谓宠辱若惊。\n何谓贵大患若身？\n吾所以有大患者。\n为吾有身也，及吾无身。\n有何患？\n故：贵为身於为天下，若可以托天下矣；\n爱以身为天下，汝可以寄天下。|至虚极也，守静督也，万物並作，吾以观其複也。\n夫物芸芸，各复归于其根，归根曰静，静是谓复命。\n复命常也，知常明也。不知常，妄，妄作，凶。\n知常容，容乃公，公乃王，王乃天，天乃道，道乃久，没身不殆。 |孔德之容，唯道是从。\n道之物，唯恍唯惚，惚兮恍兮，中有象兮，望兮惚兮，中有物兮，幽兮冥兮，其中有情兮。\n其情甚真，其中有信。\n自古及今，其名不去，以顺众父。\n吾何以知众父之然？|曲则全，枉则正。\n洼则盈，敝则新。\n少则得，多则惑。\n是以圣人执一，以为天下牧。\n不自视故彰，不自见故明，不自伐故有功，弗矜故能长，夫唯不争，故莫能与之争。\n古之所谓曲全者，几语哉，诚全归之。|有物混成，先天地生，寂兮寥兮，独立而不改，可以为天地母。\n吾未知其名，字之曰道，吾强为之名曰大。\n大曰逝，逝曰远，远曰反。\n道大，天大，地大，王亦大。\n国中有四大，而王居一焉。\n人法地，地法天，天法道，道法自然。|以道佐人主，不以兵强于天下，其事好还。\n师之所居，荆棘生之，善者果而已矣，毋以取强焉。\n果而勿骄，果而勿矜，果而勿伐，果而毋得已居，是谓果而不强。\n物壮而老，是谓之不道，不道早已。\n执大象，天下往，往而不害，安平泰，乐与饵，过客止。\n故道之出言也，曰：啖兮其无味也，视之不足见也，听之不足闻也，用之不可既也。|将欲歙之，必固张之。将欲弱之，必固强之。\n将欲去之，必固举之。将欲夺之，必固与之。\n是谓微明：柔弱胜强，鱼不脱于渊，邦利器不可以示人。\n道恒无名，侯王若能守之，万物将自化。\n化而欲作，吾将鎮之以无名之朴。\n鎮之以无名之朴，夫将不欲。\n不欲以静，天地将自正。'	'Không đề cao người hiền, khiến dân không tranh giành.\nKhông quý của cải khó có, khiến dân không trộm cắp.\nKhông phô bày điều đáng ham muốn, khiến lòng dân không loạn.\nVì vậy cách trị nước của thánh nhân là:\nlàm rỗng lòng họ, no bụng họ, yếu chí họ, mạnh xương cốt họ; thường khiến dân không biết không muốn. Khiến kẻ biết cũng không dám làm bừa, thì không gì không trị được.|Trời đất không nhân, coi vạn vật như chó rơm.\nThánh nhân không nhân, coi bách tính như chó rơm.\nThần cốc không chết, ấy gọi là huyền tẫn.\nCửa huyền tẫn, ấy gọi là gốc rễ của trời đất.\nMiên miên dường như còn đó, dùng mà không cạn.|Trời dài đất lâu.\nTrời đất sở dĩ có thể lâu dài là vì chẳng tự sinh, cho nên có thể trường sinh.\nVì vậy thánh nhân lùi thân mà thân lại tiến lên, đặt thân ra ngoài mà thân lại còn, không vì bản thân không riêng tư mà thành được việc riêng.\nThiện như nước, nước lợi cho vạn vật mà tĩnh lặng, ở nơi người đời ghét, nên gần với đạo.\nỞ chỗ thiện đất, lòng thiện vực sâu, cho thiện trời, lời nói thiện tín, chính trị thiện trị, việc làm thiện năng, động thiện đúng thời.\nChỉ vì không tranh, nên không có lỗi.|Sủng nhục như kinh, coi đại họa như thân.\nThế nào là sủng nhục như kinh?\nĐược sủng là kẻ thấp, được được cũng kinh, mất cũng kinh, ấy gọi là sủng nhục như kinh.\nThế nào là coi đại họa như thân?\nTa sở dĩ có đại họa, là vì ta có thân.\nNếu ta không có thân, còn họa gì?\nCho nên: quý vì thân mà vì thiên hạ, thì có thể gửi thiên hạ;\nyêu thân mà vì thiên hạ, thì có thể phó thác thiên hạ.|Hư cực, giữ tĩnh cực, vạn vật cùng khởi, ta vì thế mà thấy được sự trở lại của chúng.\nVạn vật um tùm, đều quay về gốc rễ của nó; quay về gốc gọi là tĩnh, tĩnh ấy gọi là phục mệnh.\nPhục mệnh là thường, biết thường là sáng suốt. Không biết thường, bậy bạ, làm càn, hung.\nBiết thường thì dung, dung thì công, công thì vương, vương thì thiên, thiên thì đạo, đạo thì lâu, đến hết thân cũng không nguy.|Dung đức của hư không, chỉ theo đạo mà đi.\nVật của đạo, chỉ mơ hồ, chỉ hoảng hốt; hoảng hốt hề mơ hồ hề, trong có tượng hề; trông hề hoảng hốt hề, trong có vật hề; u hề minh hề, trong có tình hề.\nTình ấy rất thực, trong đó có tín.\nTừ xưa đến nay, tên đó không mất, để thuận theo cha của muôn vật.\nTa lấy gì mà biết cha của muôn vật là như thế?|Cong thì toàn, cong thì thẳng.\nTrũng thì đầy, cũ thì mới.\nÍt thì được, nhiều thì mê.\nCho nên thánh nhân giữ một, làm chuẩn mực cho thiên hạ.\nKhông tự khoe nên rạng, không tự thấy nên sáng, không tự khen nên có công, không kiêu nên lâu dài; chỉ vì không tranh, nên không ai tranh nổi với ông.\nĐiều xưa gọi là cong toàn, há là lời suông sao? Thật sự là toàn về vậy.|Có vật hỗn thành, sinh trước trời đất, lặng lẽ vắng vẻ, đứng riêng mà không đổi, có thể làm mẹ của trời đất.\nTa chưa biết tên nó, đặt chữ là Đạo, cố gọi tên nó là Đại.\nĐại là trôi đi, trôi đi là xa, xa là trở lại.\nĐạo lớn, trời lớn, đất lớn, vua cũng lớn.\nTrong nước có bốn cái lớn, mà vua ở một trong số đó.\nNgười theo đất, đất theo trời, trời theo đạo, đạo theo tự nhiên.|Lấy đạo giúp chúa, không lấy binh cường thiên hạ, việc ấy hay quay lại.\nNơi quân đóng, gai góc mọc lên; việc thiện chỉ có kết quả là thôi, đừng vì thế mà thị cường.\nCó kết quả mà chớ kiêu, có kết quả mà chớ tự đắc, có kết quả mà chớ khoe, có kết quả mà đừng không đã, ấy gọi là có kết quả mà không cường.\nVật cường thì già, ấy gọi là không theo đạo, không theo đạo thì sớm mất.\nNắm đại tượng, thiên hạ đến; đến mà không hại, an bình thái, vui cùng nhạc và bánh, khách qua đường dừng lại.\nCho nên đạo nói ra lời rằng: nhạt nhẽo không mùi vị, nhìn không đủ thấy, nghe không đủ nghe, dùng không cạn được.|Muốn thu lại, tất phải mở ra trước. Muốn yếu đi, tất phải mạnh lên trước.\nMuốn bỏ đi, tất phải nâng lên trước. Muốn đoạt, tất phải cho trước.\nẤy gọi là vi minh: mềm yếu thắng cứng, cá không rời khỏi vực, đồ dùng sắc bén của nước không nên cho người xem.\nĐạo luôn vô danh, vương hầu nếu giữ được, vạn vật sẽ tự hóa.\nHóa mà muốn nổi dậy, ta sẽ dùng sự mộc mạc vô danh mà trấn áp.\nDùng sự mộc mạc vô danh mà trấn áp, người ta sẽ không muốn.\nKhông muốn để tĩnh, trời đất sẽ tự chính.'
+16994	sai thẻ/placeholder	'婆罗门诸仙药方，进度{TagNum:婆罗门诸仙药方进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Bài thuốc Bà La Môn chư tiên, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+16995	sai thẻ/placeholder	'大般若经，进度{TagNum:大般若经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Đại Bát Nhã kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+16996	sai thẻ/placeholder	'维摩诘经，进度{TagNum:维摩诘经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Duy Ma Cật kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+16997	sai thẻ/placeholder	'大日如来经·梵文，进度{TagNum:大日如来经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Đại Nhật Như Lai kinh · Phạn văn, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17006	sai thẻ/placeholder	'梵文解译，进度{TagNum:梵文解译进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Giải dịch chữ Phạn, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17007	sai thẻ/placeholder	'龙树菩萨养性方，进度{TagNum:龙树菩萨养性方进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Dưỡng tính phương của Long Thụ Bồ Tát, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17008	sai thẻ/placeholder	'妙法莲华经，进度{TagNum:妙法莲华经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Diệu Pháp Liên Hoa kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17009	sai thẻ/placeholder	'楞伽经，进度{TagNum:楞伽经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Lăng Già kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17014	sai thẻ/placeholder	'佛医经，进度{TagNum:佛医经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Phật y kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17015	sai thẻ/placeholder	'金刚经，进度{TagNum:金刚经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Kim Cang kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17016	sai thẻ/placeholder	'法华经，进度{TagNum:法华经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Pháp Hoa kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17017	sai thẻ/placeholder	'多心经，进度{TagNum:多心经进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Đa Tâm kinh, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17022	sai thẻ/placeholder	'释门戒律，进度{TagNum:释门戒律进度}%。<color=#097a76>（2个时辰、25体力）</color>'	'Giới luật Thích môn, tiến độ {TagNum:}%. <color=#097a76>（2 canh giờ、25 thể lực）</color>'
+17227	sai thẻ/placeholder	'虽然你已闯过地字号铜人阵，但是佛法感悟不深，无法抵御世俗红尘的种种诱惑。等你佛法感悟达到130，老衲便会允许出寺，如今你的佛法感悟才 <color=#c44b0e>{TagNum:佛法感悟}</color>，为时尚早。'	'Tuy ngươi đã vượt qua Đồng Nhân trận hiệu Địa, nhưng Phật pháp ngộ tính chưa đủ sâu, không thể chống lại những cám dỗ của hồng trần thế tục. Đợi khi Phật pháp ngộ tính đạt 130, lão nạp sẽ cho phép ra chùa; hiện Phật pháp ngộ tính của ngươi mới <color=#c44b0e>{TagNum:}</color>, còn quá sớm.'
+18123	sai thẻ/placeholder	'《太上感应篇》，进度{TagNum:太上感应篇进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Thái Thượng Cảm Ứng Thiên》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18124	sai thẻ/placeholder	'《三十三剑客图》，进度{TagNum:三十三剑客图进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Tam Thập Tam Kiếm Khách Đồ》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18125	sai thẻ/placeholder	'《礼书通故》，进度{TagNum:礼书通故进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Lễ Thư Thông Cố》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18126	sai thẻ/placeholder	'《推背图》，进度{TagNum:推背图进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Thôi Bối Đồ》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18127	sai thẻ/placeholder	'《玉台新咏》，进度{TagNum:玉台新咏进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Ngọc Đài Tân Vịnh》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18133	sai thẻ/placeholder	'《巧舌秘典》，进度{TagNum:巧舌秘典进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Xảo Thiệt Bí Điển》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18134	sai thẻ/placeholder	'《商道通鉴》，进度{TagNum:商道通鉴进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Thương Đạo Thông Giám》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18135	sai thẻ/placeholder	'《风水秘术》，进度{TagNum:风水秘术进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Phong Thủy Bí Thuật》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18136	sai thẻ/placeholder	'《地理图志》，进度{TagNum:地理图志进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Địa Lý Đồ Chí》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18137	sai thẻ/placeholder	'《百兽通志》，进度{TagNum:百兽通志进度}%。<color=#097a76>（消耗2时辰、25体力）</color>'	'《Bách Thú Thông Chí》, tiến độ {TagNum:}%. <color=#097a76>（tiêu hao 2 canh giờ、25 thể lực）</color>'
+18202	sai số dòng	'所谓君子无罪，怀璧其罪。\n你身怀重宝不怕歹人觊觎吗？还是放在我这里最保险！'	'Câu nói xưa rằng quân tử vô tội, ôm ngọc thì mắc tội. Ngươi mang trọng bảo mà không sợ kẻ xấu thèm muốn sao? Để ở chỗ ta là an toàn nhất!'
+18202	sai số dòng	'所谓君子无罪，怀璧其罪。\n你身怀重宝不怕歹人觊觎吗？还是放在我这里最保险！'	'Câu nói xưa rằng quân tử vô tội, ôm ngọc thì mắc tội. Ngươi mang trọng bảo mà không sợ kẻ xấu thèm muốn sao? Để ở chỗ ta là an toàn nhất!'
+25026	sai thẻ/placeholder	'{NpcJobTalk:第二人称}没有看上的东西吗？|买卖不成情义在，若有需要{NpcJobTalk:第二人称}再来惠顾吧。|看来{NpcJobTalk:自我称呼}这里的东西没有入{NpcJobTalk:第二人称}的法眼啊。|这就走了？还以为会买些东西。'	'{NpcJobTalk:第二人称} không vừa mắt món nào sao?|Mua bán không thành tình nghĩa vẫn còn, nếu cần lại ghé thăm nhé.|Xem ra đồ của {NpcJobTalk:自我称呼} không lọt vào mắt {NpcJobTalk:第二人称} rồi.|Đi rồi sao? Còn tưởng sẽ mua chút gì.'
+25039	sai thẻ/placeholder	'放过{NpcJobTalk:自我称呼}吧，{NpcJobTalk:自我称呼}什么都没看到。|你可不要乱来啊。|饶命啊！|请手下留情。|有话好说。|不关{NpcJobTalk:自我称呼}的事啊！'	'Tha cho {NpcJobTalk:自我称呼} đi, {NpcJobTalk:自我称呼} chẳng thấy gì cả.|{NpcJobTalk:第二人称} đừng làm bậy nhé.|Tha mạng!|Xin hãy nương tay.|Có gì nói nấy.|Không liên quan đến {NpcJobTalk:自我称呼} đâu!'
+25044	sai thẻ/placeholder	'{NpcJobTalk:第二人称}这是在做什么？|偷偷摸摸的在做什么？|这是{NpcJobTalk:第二人称}能碰的东西吗？|奉劝{NpcJobTalk:第二人称}不要再做如此举动。|{NpcJobTalk:第二人称}这样举动没有任何好处。|{NpcJobTalk:第二人称}若不知收敛定会后悔的。|{NpcJobTalk:自我称呼}已注意{NpcJobTalk:第二人称}多时了。|不要乱动这里的东西！|{NpcJobTalk:第二人称}请注意自己的举止。|离开那里，否则对{NpcJobTalk:第二人称}不客气了'	'{NpcJobTalk:第二人称} đang làm gì thế?|Lén lén lút lút làm gì đấy?|Đây là thứ {NpcJobTalk:第二人称} có thể chạm vào sao?|Khuyên {NpcJobTalk:第二人称} đừng làm hành động như vậy nữa.|Hành động này của {NpcJobTalk:第二人称} chẳng có lợi gì cả.|Nếu {NpcJobTalk:第二人称} không biết dừng lại, nhất định sẽ hối hận.|{NpcJobTalk:自我称呼} đã để ý {NpcJobTalk:第二人称} từ lâu rồi.|Đừng động vào đồ ở đây!|{NpcJobTalk:第二人称} hãy chú ý hành vi của mình.|Rời khỏi đó đi, nếu không {NpcJobTalk:自我称呼} sẽ không khách khí với {NpcJobTalk:第二人称} đâu'
+25046	sai thẻ/placeholder	'{NpcJobTalk:第二人称}在做什么？|这是{NpcJobTalk:第二人称}能拿的东西吗？|奉劝{NpcJobTalk:第二人称}吧东西放下。|{NpcJobTalk:第二人称}这样做没有任何好处。|{NpcJobTalk:第二人称}若不知收敛定会后悔的。|{NpcJobTalk:自我称呼}已注意{NpcJobTalk:第二人称}多时了。|不要乱拿这里的东西！|{NpcJobTalk:第二人称}请注意自己的举止。|规矩些，否则对{NpcJobTalk:第二人称}不客气了'	'{NpcJobTalk:第二人称} đang làm gì thế?|Đây là thứ {NpcJobTalk:第二人称} có thể lấy sao?|Khuyên {NpcJobTalk:第二人称} hãy bỏ đồ xuống.|{NpcJobTalk:第二人称} làm vậy chẳng có lợi gì cả.|Nếu {NpcJobTalk:第二人称} không biết dừng lại, nhất định sẽ hối hận.|{NpcJobTalk:自我称呼} đã để ý {NpcJobTalk:第二人称} từ lâu rồi.|Đừng lấy đồ ở đây!|{NpcJobTalk:第二人称} hãy chú ý hành vi của mình.|Phải biết điều, nếu không {NpcJobTalk:自我称呼} sẽ không khách khí với {NpcJobTalk:第二人称}'
+25048	sai thẻ/placeholder	'{NpcJobTalk:第二人称}来这里做什么？|这是{NpcJobTalk:第二人称}能进来的地方吗？|奉劝{NpcJobTalk:第二人称}尽快离开。|{NpcJobTalk:第二人称}继续留在这里没有任何好处。|{NpcJobTalk:第二人称}若不知悔改定会后悔的。|赶紧离开，否则对{NpcJobTalk:第二人称}不客气了'	'{NpcJobTalk:第二人称} đến đây làm gì?|Đây là nơi {NpcJobTalk:第二人称} có thể vào sao?|Khuyên {NpcJobTalk:第二人称} mau rời đi.|{NpcJobTalk:第二人称} ở lại đây chẳng có lợi gì cả.|Nếu {NpcJobTalk:第二人称} không biết hối cải, nhất định sẽ hối hận.|Mau rời đi, nếu không {NpcJobTalk:自我称呼} sẽ không khách khí với {NpcJobTalk:第二人称} đâu'
+25026	sai thẻ/placeholder	'{NpcJobTalk:第二人称}没有看上的东西吗？|买卖不成情义在，若有需要{NpcJobTalk:第二人称}再来惠顾吧。|看来{NpcJobTalk:自我称呼}这里的东西没有入{NpcJobTalk:第二人称}的法眼啊。|这就走了？还以为会买些东西。'	'{NpcJobTalk:第二人称} không vừa mắt món nào sao?|Mua bán không thành tình nghĩa vẫn còn, nếu cần lại ghé thăm nhé.|Xem ra đồ của {NpcJobTalk:自我称呼} không lọt vào mắt {NpcJobTalk:第二人称} rồi.|Đi rồi sao? Còn tưởng sẽ mua chút gì.'
+25039	sai thẻ/placeholder	'放过{NpcJobTalk:自我称呼}吧，{NpcJobTalk:自我称呼}什么都没看到。|你可不要乱来啊。|饶命啊！|请手下留情。|有话好说。|不关{NpcJobTalk:自我称呼}的事啊！'	'Tha cho {NpcJobTalk:自我称呼} đi, {NpcJobTalk:自我称呼} chẳng thấy gì cả.|{NpcJobTalk:第二人称} đừng làm bậy nhé.|Tha mạng!|Xin hãy nương tay.|Có gì nói nấy.|Không liên quan đến {NpcJobTalk:自我称呼} đâu!'
+25044	sai thẻ/placeholder	'{NpcJobTalk:第二人称}这是在做什么？|偷偷摸摸的在做什么？|这是{NpcJobTalk:第二人称}能碰的东西吗？|奉劝{NpcJobTalk:第二人称}不要再做如此举动。|{NpcJobTalk:第二人称}这样举动没有任何好处。|{NpcJobTalk:第二人称}若不知收敛定会后悔的。|{NpcJobTalk:自我称呼}已注意{NpcJobTalk:第二人称}多时了。|不要乱动这里的东西！|{NpcJobTalk:第二人称}请注意自己的举止。|离开那里，否则对{NpcJobTalk:第二人称}不客气了'	'{NpcJobTalk:第二人称} đang làm gì thế?|Lén lén lút lút làm gì đấy?|Đây là thứ {NpcJobTalk:第二人称} có thể chạm vào sao?|Khuyên {NpcJobTalk:第二人称} đừng làm hành động như vậy nữa.|Hành động này của {NpcJobTalk:第二人称} chẳng có lợi gì cả.|Nếu {NpcJobTalk:第二人称} không biết dừng lại, nhất định sẽ hối hận.|{NpcJobTalk:自我称呼} đã để ý {NpcJobTalk:第二人称} từ lâu rồi.|Đừng động vào đồ ở đây!|{NpcJobTalk:第二人称} hãy chú ý hành vi của mình.|Rời khỏi đó đi, nếu không {NpcJobTalk:自我称呼} sẽ không khách khí với {NpcJobTalk:第二人称} đâu'
+25046	sai thẻ/placeholder	'{NpcJobTalk:第二人称}在做什么？|这是{NpcJobTalk:第二人称}能拿的东西吗？|奉劝{NpcJobTalk:第二人称}吧东西放下。|{NpcJobTalk:第二人称}这样做没有任何好处。|{NpcJobTalk:第二人称}若不知收敛定会后悔的。|{NpcJobTalk:自我称呼}已注意{NpcJobTalk:第二人称}多时了。|不要乱拿这里的东西！|{NpcJobTalk:第二人称}请注意自己的举止。|规矩些，否则对{NpcJobTalk:第二人称}不客气了'	'{NpcJobTalk:第二人称} đang làm gì thế?|Đây là thứ {NpcJobTalk:第二人称} có thể lấy sao?|Khuyên {NpcJobTalk:第二人称} hãy bỏ đồ xuống.|{NpcJobTalk:第二人称} làm vậy chẳng có lợi gì cả.|Nếu {NpcJobTalk:第二人称} không biết dừng lại, nhất định sẽ hối hận.|{NpcJobTalk:自我称呼} đã để ý {NpcJobTalk:第二人称} từ lâu rồi.|Đừng lấy đồ ở đây!|{NpcJobTalk:第二人称} hãy chú ý hành vi của mình.|Phải biết điều, nếu không {NpcJobTalk:自我称呼} sẽ không khách khí với {NpcJobTalk:第二人称}'
+25048	sai thẻ/placeholder	'{NpcJobTalk:第二人称}来这里做什么？|这是{NpcJobTalk:第二人称}能进来的地方吗？|奉劝{NpcJobTalk:第二人称}尽快离开。|{NpcJobTalk:第二人称}继续留在这里没有任何好处。|{NpcJobTalk:第二人称}若不知悔改定会后悔的。|赶紧离开，否则对{NpcJobTalk:第二人称}不客气了'	'{NpcJobTalk:第二人称} đến đây làm gì?|Đây là nơi {NpcJobTalk:第二人称} có thể vào sao?|Khuyên {NpcJobTalk:第二人称} mau rời đi.|{NpcJobTalk:第二人称} ở lại đây chẳng có lợi gì cả.|Nếu {NpcJobTalk:第二人称} không biết hối cải, nhất định sẽ hối hận.|Mau rời đi, nếu không {NpcJobTalk:自我称呼} sẽ không khách khí với {NpcJobTalk:第二人称} đâu'
+26197	sai số dấu |	'臭小子，你还有什么事？|反正闲着也是闲着，就听听你有什么事吧。'	'Thằng nhãi kia, ngươi còn việc gì nữa? Rảnh rỗi cũng chẳng có việc gì, cứ nghe xem ngươi có chuyện gì.'
+26217	sai số dấu |	'有什么事？|有话快说吧。'	'Có việc gì? Có gì thì nói mau.'
+26219	sai số dấu |	'快滚！|谁让你进来的！'	'Cút ngay! Ai cho ngươi vào đây?'
+26435	sai thẻ/placeholder	'{PlayerSurName}施主别来无恙呀~|{PlayerSurName}施主找俺老孙有什么事？|嘿嘿，就知道{PlayerSurName}施主挂念俺老孙。'	'{PlayerSurName} thí chủ, tìm Lão Tôn có việc gì?|Hì hì, ta biết {PlayerSurName} thí chủ nhớ Lão Tôn mà.'
+26613	sai số dấu |	'我对和你争强没有兴趣。|无论你想做什么，都恕我不奉陪。'	'Ta không có hứng thú tranh hơn thua với ngươi. Ngươi định làm gì, ta cũng không phụng bồi.'
+26692	sai số dấu |	'薇儿和大哥哥不熟，不和大哥哥打！|大哥哥怎么连薇儿都不放过啊？'	'Vi Nhi không quen biết ca ca, không đánh với ca ca! Ca ca sao ngay cả Vi Nhi cũng không tha vậy?'
+26742	sai thẻ/placeholder	'想要这东西？那得看{NpcJobTalk:第二人称}能给{NpcJobTalk:自我称呼}什么好处！|{NpcJobTalk:第二人称}对{NpcJobTalk:自我称呼}好一点，这东西就给你。|别惦记{NpcJobTalk:自我称呼}的东西，咱们可没那么熟！'	'Muốn món này sao? Vậy phải xem {NpcJobTalk:第二人称} có thể cho {NpcJobTalk:自我称呼} lợi lộc gì!|{NpcJobTalk:第二人称} đối với {NpcJobTalk:自我称呼} tốt hơn một chút, món này sẽ cho {NpcJobTalk:第二人称}.|Đừng nhòm ngó đồ của {NpcJobTalk:自我称呼}, chúng ta đâu có thân đến thế!'
+26816	sai số dấu |	'找死！|老子弄死你！'	'Tìm chết à! Lão tử giết ngươi!'
+26822	sai số dấu |	'你是想惹老子？|行行行，这就给你腾个地。'	'Ngươi định chọc lão tử à? Được được được, đây nhường chỗ cho ngươi.'
+28960	sai thẻ/placeholder	'好，便信你这个大丈夫一回！霖安城附近的<color=#c44b0e>试剑台</color>是大展身手的好地方！咱们可以约定在那里比试一场！'	'Được, cứ tin ngươi là đại trượng phu một lần! Thí kiếm đài gần Lâm An thành là nơi tốt để thi triển thân thủ! Chúng ta hẹn đấu một trận ở đó!'
+29072	sai số dòng	'英气少年告知他是叶银瓶的同胞哥哥——叶家军少年将军叶云\n叶银瓶本是与他同行追查一桩军情失窃案件\n叶银瓶建议约你前来协助破案\n但是由于时间紧迫叶银瓶先行追上线索\n留叶云在此接应你…..'	'Thiếu niên anh khí cho biết hắn là ca ca ruột của Diệp Ngân Bình——thiếu niên tướng quân Diệp Vân của quân Diệp gia.\nDiệp Ngân Bình vốn cùng hắn đi tra một vụ mất trộm quân tình.\nDiệp Ngân Bình đề nghị mời ngươi đến giúp phá án.\nNhưng vì thời gian gấp rút, Diệp Ngân Bình đã đuổi theo manh mối trước, để Diệp Vân ở lại tiếp ứng ngươi……'
+29835	sai số dòng	'神捕令在此，天下案件我等皆有权过问！\n此地发生什么案件，为何我神捕门没有接到报告？'	'Thần bộ lệnh ở đây, thiên hạ việc án đều có quyền hỏi đến! Ở đây đã xảy ra vụ án gì, sao Thần Bổ môn chúng ta không nhận được báo cáo?'
+31684	sai thẻ/placeholder	'这次的事……朱文也好，连环案也好清风帮也好，这些事情本应该和{PlayerSurName}少侠无关吧，{PlayerSurName}少侠为何如此尽心尽力，奋不顾身？'	'Lần này, chuyện của Chu Văn cũng tốt, chuỗi án liên hoàn cũng tốt, Thanh Phong bang cũng tốt, những việc này đáng lẽ không liên quan gì đến {PlayerSurName} thiếu hiệp, sao ngươi lại tận tâm tận lực, không màng nguy nan như vậy?'
+36798	sai thẻ/placeholder	'{PlayerSurName}捕头可有结论了？'	'Bộ đầu đã có kết luận chưa?'
+39118	sai số dòng	'宴会上，各路商旅向你频频敬酒，\n你凭借着自己的口才，使宴会笑声不断，惊叹连连。'	'Trong tiệc, các lái buôn lần lượt mời ngươi chén rượu, ngươi dựa vào tài ăn nói của mình, khiến tiếng cười trong tiệc không dứt, tiếng khen ngợi liên tục.'
+39140	sai số dòng	'宴会中，许多人请你鉴别古董，\n面对你的专业鉴定，有人遗憾，有人欢喜，更多的人表示质疑……'	'Giữa tiệc, nhiều người nhờ ngươi giám định cổ vật, trước sự giám định chuyên nghiệp của ngươi, có người tiếc nuối, có người mừng rỡ, nhiều người hơn thì tỏ ra nghi ngờ……'
+44937	sai thẻ/placeholder	'老怪亲自调教的<color=#c44b0e>群狗咬象大阵</color>包你满意！'	'Đàn chó cắn voi trận do lão quái đích thân huấn luyện, đảm bảo ngươi vừa ý!'
+50052	sai thẻ/placeholder	'在下半瓶神仙醋，携<color=#c44b0e>半瓶醋工作室</color>全体同仁，恭贺{PlayerName}少侠新春快乐，吉祥如意！'	'Nửa bình Thần Tiên Thố, cùng toàn thể đồng nhân Bán Bình Thố công tác thất, chúc {PlayerName} thiếu hiệp năm mới vui vẻ, cát tường như ý!'
+50052	sai thẻ/placeholder	'在下半瓶神仙醋，携<color=#c44b0e>半瓶醋工作室</color>全体同仁，恭贺{PlayerName}少侠新春快乐，吉祥如意！'	'Nửa bình <color=#c44b0e>Thần Tiên Thố</color>, cùng toàn thể đồng nhân <color=#c44b0e>Bán Bình Thố công tác thất</color>, chúc {PlayerName} thiếu hiệp năm mới vui vẻ, cát tường như ý!'
+50063	còn chữ Hán	'恭喜发财、财源广进、发财致富、和气生财……'	'Cung hỷ phát tài, tài nguyên quảng tiến, phát tài致富, hòa khí sinh tài……'
+50052	sai thẻ/placeholder	'在下半瓶神仙醋，携<color=#c44b0e>半瓶醋工作室</color>全体同仁，恭贺{PlayerName}少侠新春快乐，吉祥如意！'	'<color=#c44b0e>Nửa bình Thần Tiên Thố</color>, cùng toàn thể đồng nhân <color=#c44b0e>Bán Bình Thố công tác thất</color>, chúc {PlayerName} thiếu hiệp năm mới vui vẻ, cát tường như ý!'
+52979	sai thẻ/placeholder	'你若是真能替她找到当初丢失的<color=#c44b0e>广陵散曲谱</color>，我就出手为她疗伤。'	'Nếu ngươi thật sự tìm được bản Quảng Lăng tán khúc phổ bị mất năm xưa, ta sẽ ra tay chữa thương cho nàng.'
+53286	sai thẻ/placeholder	'如今虎威镖局声望为<color=#c44b0e>{TagNum:虎威镖局声望}</color>。\n你现在打算选择押送哪一趟镖呢？'	'Hiện giờ danh vọng của Hổ Uy tiêu cục là <color=#c44b0e>{TagNum:Hổ Uy tiêu cục danh vọng}</color>. \nNgươi định chọn áp tải chuyến tiêu nào bây giờ?'
+54381	sai thẻ/placeholder	'施展本寺武功需要仁善之心方显威力。|天资不足，唯有勤能补拙。|本寺上乘武功非佛法精深不能领悟。|想学更高明的武功，除非先有能打败我的本事。|师叔祖的<color=#c44b0e>降龙伏虎拳</color>据说是他老人家与生俱来的本事。|铜人阵的弟子各个不弱于我，但是会对仁德之人留手几分。|<color=#c44b0e>如来掌法</color>和<color=#c44b0e>达摩杖法</color>是本寺镇派武功，已经许多年没有传人了。|在我这里闯过罗汉阵，才有资格进入罗汉堂闯金身铜人阵！'	'Thi triển võ công của chùa cần có lòng nhân thiện mới phát huy được uy lực. |Thiên tư không đủ, chỉ có siêng năng bù vụng. |Võ công thượng thừa của bổn tự không phải Phật pháp tinh thâm thì không thể lĩnh ngộ. |Muốn học võ công cao minh hơn, trừ khi trước hết có bản lĩnh đánh bại được ta. | của sư thúc tổ nghe nói là bản lĩnh bẩm sinh của lão nhân gia. |Đệ tử Đồng nhân trận ai nấy đều không yếu hơn ta, nhưng sẽ nhường nhịn đôi chút với người nhân đức. |<color=#c44b0e>Như Lai chưởng pháp</color> và <color=#c44b0e>Đạt Ma trượng pháp</color> là võ công trấn phái của bổn tự, đã nhiều năm không có người truyền thừa. |Phải vượt qua La Hán trận của ta mới có tư cách vào La Hán đường thử Kim thân Đồng nhân trận!'
+54414	sai thẻ/placeholder	'（才想起来<color=#c44b0e>释名</color>是住持给自己起的法号，释愚就是练功场上的二师兄，竟然一时没反应过来。）'	'(Mới nhớ ra <color=#c44b0e>Thích Danh</color> là pháp hiệu trụ trì đặt cho mình, còn <color=#c44b0e>Thích Ngu</color> là nhị sư huynh trên sân luyện võ, nên nhất thời chưa kịp phản ứng.)'
+55232	sai thẻ/placeholder	'有弟子沾染了盘龙之癖，整日沉溺在<color=#c44b0e>长乐柜坊</color>中，你且去惩治他们一番。'	'Có đệ tử nhiễm <color=#c44b0e>thói Bàn Long</color>, suốt ngày đắm chìm trong <color=#c44b0e>Trường Lạc quỹ phường</color>, ngươi hãy đi trừng trị bọn chúng một phen.'
+55697	sai số dòng	'如今康王已死，霖安城知府应该没有后顾之忧了。\n不如再去和他商议下为馆主脱籍之事。'	'Giờ Khang vương đã chết, Tri phủ Lâm An thành hẳn không còn điều gì phải lo, ngươi đi bàn lại với hắn chuyện gỡ tiện tịch cho quán chủ.'
+55708	sai số dòng	'如今建炎皇帝已死，霖安城知府应该没有后顾之忧了。\n不如再去和他商议下为馆主脱籍之事。'	'Giờ Kiến Viêm hoàng đế đã băng hà, Tri phủ Lâm An thành hẳn không còn điều gì phải lo, ngươi đi bàn lại với hắn chuyện gỡ tiện tịch cho quán chủ.'
+56255	sai thẻ/placeholder	'{PlayerSurName}公子该不会也是要跟奴家在这里说几句甜言蜜语吧？'	'Chẳng lẽ công tử cũng định cùng nô gia nói vài lời ngọt ngào ở đây sao?'
+56273	sai thẻ/placeholder	'既然三生石应验了，那么奴家相信{PlayerSurName}公子是真心实意……以后叫奴家倾城吧。'	'Đã Tam sinh thạch ứng nghiệm, vậy nô gia tin công tử là thật lòng…… từ nay gọi nô gia là Khuynh Thành.'
+56886	sai thẻ/placeholder	'“{PlayerName}少侠亲启：”'	'“{PlayerSurName} thiếu hiệp kính gửi:”'
+57147	sai thẻ/placeholder	'“江湖上曾经销声匿迹的邪派<color=#c44b0e>九流门</color>，如今死灰复燃，各城镇都出现九流门的踪迹，诸位江湖义士请多加留心，以免祸及自身。——风闻台”'	'“Cửu Lưu môn, tà phái từng vắng bóng trên giang hồ, nay tro tàn lại cháy, khắp các thành trấn đều có dấu vết của Cửu Lưu môn, chư vị nghĩa sĩ giang hồ xin hãy cẩn thận để tránh liên lụy bản thân. ——Phong Văn đài”'
+58302	sai thẻ/placeholder	'不管怎么说还是要多谢{PlayerSurName}兄，若不是{PlayerSurName}兄，我绝对没办法和雪绒重聚。'	'Dù sao cũng phải đa tạ {PlayerSurName} huynh, nếu không có huynh, ta tuyệt đối không thể đoàn tụ với Tuyết Nhung.'
+64007	sai số dòng	'你看，庭院里的家具虽然破损，但是没有烧毁……\n庭院中杂草这么多，火焰居然没有蔓延……'	'Ngươi xem, đồ đạc trong sân tuy hư hỏng nhưng không bị cháy rụi, cỏ dại trong sân nhiều như vậy mà lửa lại không lan ra……'
+64007	sai số dòng	'你看，庭院里的家具虽然破损，但是没有烧毁……\n庭院中杂草这么多，火焰居然没有蔓延……'	'Ngươi xem, đồ đạc trong sân tuy hư hỏng nhưng không bị cháy rụi…… ⏎Cỏ dại trong sân nhiều như vậy mà lửa lại không lan ra……'
+66201	sai thẻ/placeholder	'等你能独自面对我<color=#097a76>六成</color>功力的时候，我会让你如愿以偿。'	'Đợi đến khi ngươi có thể một mình đối mặt với sáu thành công lực của bổn vương, ta sẽ khiến ngươi như ý nguyện.'
+70491	sai thẻ/placeholder	'不过就是大一点的猫罢了！<color=#c44b0e>（特定战斗）</color>|今天就让我效仿下打虎英雄！<color=#c44b0e>（特定战斗）</color>|这东西说再多也就只会三板斧！<color=#c44b0e>（特定战斗）</color>|我还能怕了你不成！<color=#c44b0e>（特定战斗）</color>|孽畜，让你不能再伤人！'	'Chẳng qua là con mèo to hơn chút thôi!<color=#c44b0e>（Trận chiến đặc biệt）</color>|Hôm nay ta bắt chước anh hùng đả hổ!<color=#c44b0e>（Trận chiến đặc biệt）</color>|Thứ này nói nhiều cũng chỉ có ba đường búa!<color=#c44b0e>（Trận chiến đặc biệt）</color>|Ta còn sợ ngươi chắc!<color=#c44b0e>（Trận chiến đặc biệt）</color>|Nghiệt súc, để ngươi không thể làm hại người nữa!<color=#c44b0e>（Trận chiến đặc biệt）</color>'
+75409	sai thẻ/placeholder	'攻击时减少敌方受到伤害的<#FE2929>{乾坤1多效果1%}内力值</color>。'	'Khi tấn công, giảm {乾坤1多效果1%} nội lực mà địch nhận được khi bị sát thương.'
+77041	sai số dòng	'琳琅馆馆主，传说中的“八圣”之首，独自一人隐居在琳琅馆中。年龄据说已经超过百岁，见遍了世上悲欢离合和血雨腥风，任何事情都难在其心中掀起波澜。\n所在乎的事唯有“八圣”的誓言，若有一人违反了誓言，他定会亲自惩戒。'	'Quán chủ Lâm Lang Quán, được truyền tụng là người đứng đầu "Bát Thánh", một mình ẩn cư trong Lâm Lang Quán. Nghe nói đã hơn trăm tuổi, đã thấy hết hợp tan buồn vui của thế gian và gió tanh mưa máu, mọi việc đều khó khuấy động lòng ông. \nĐiều ông để tâm chỉ có lời thề của "Bát Thánh", nếu có người nào vi phạm lời thề\n, ông nhất định sẽ tự tay trừng phạt.'
+79042	sai số dấu |	'|楚襄城铜墙铁壁，哪是那么容易攻破的！|燕军要是敢抢老子，老子和他们拼命！老子也想上战场，杀燕狗！|可恶的燕狗！|老子就不信这帮燕狗有多厉害！|那些名门正派应该会来助阵吧。|即使拿锄头，也要换几条燕狗命！'	'|Thành Sở Tương vách đồng thành sắt, nào dễ phá được!|Quân Yên mà dám cướp lão tử, lão tử liều mạng với chúng!|Lão tử cũng muốn ra trận, giết lũ chó Yên!|Lũ chó Yên đáng ghét!|Lão tử không tin lũ chó Yên này lợi hại đến đâu!|Các môn phái chính phái chắc sẽ đến tiếp viện chứ!|Dù cầm cuốc, cũng phải đổi lấy mấy mạng chó Yên!'

@@ -200,7 +200,7 @@ def check_item(zh, vi):
     """Trả lỗi cứng (chuỗi) hoặc None. Lỗi cứng thì không nhận bản dịch."""
     if not vi.strip():
         return "rỗng"
-    if HAN.search(vi):
+    if HAN.search(soat.PLACEHOLDER.sub("", vi)):  # chữ Hán nằm trong thẻ như {NpcJobTalk:自我称呼} là hợp lệ
         return "còn chữ Hán"
     if Counter(soat.PLACEHOLDER.findall(zh)) != Counter(soat.PLACEHOLDER.findall(vi)):
         return "sai thẻ/placeholder"
