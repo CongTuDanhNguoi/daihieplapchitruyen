@@ -62,7 +62,8 @@ static class Core
     // File .viethoa ghi "4 <kich thuoc bundle luc cai> <kich thuoc ban dich nhung trong exe>".
     // Kich thuoc bundle lech: Steam da thay bundle (.ban_goc la cua ban game cu). Kich thuoc ban dich lech: exe nay co ban dich khac, can cai lai.
     // shortcut: dau cu (v0.1 ... v0.3) khong ghi ban dich nen coi la Viet hoa cu (OldVi); bo khi khong con ai dung.
-    static string ViId() { using (var s = Res("vi.bin.gz")) return s.Length.ToString(); }
+    static long ResLen(string n) { using (var s = Res(n)) return s == null ? 0 : s.Length; }
+    static string ViId() { return ResLen("vi.bin.gz") + "-" + ResLen("anh.bin.gz"); }
     public static State Check(string dir)
     {
         if (string.IsNullOrWhiteSpace(dir)) return State.Empty;
@@ -84,6 +85,31 @@ static class Core
     {
         if (Process.GetProcessesByName(GAME_PROC).Length > 0)
             throw new UserError("Tắt game rồi bấm lại nhé.");
+    }
+
+    const string BUNDLE2 = @"Wulin_Data\StreamingAssets\aa\StandaloneWindows64\defaultlocalgroup_assets_all.bundle";
+
+    // Va anh (nhan do kho, vong gio) trong defaultlocalgroup_assets_all.bundle. Nguon la .ban_goc neu file hien tai dung la ban ta da va
+    // (dau .viethoa ghi kich thuoc), con lai (chua va, hoac Steam vua doi file) lay chinh file hien tai. Khong thay texture nao thi bo qua.
+    static void PatchImages(string dir)
+    {
+        string dw = Path.Combine(dir, BUNDLE2), bk = dw + ".ban_goc", mk = dw + ".viethoa", tmp = dw + ".vi_tmp";
+        if (!File.Exists(dw)) return;
+        bool ours = File.Exists(bk) && File.Exists(mk) && File.ReadAllText(mk).Trim() == Size(dw).ToString();
+        try { if (Patcher.BuildTex(ours ? bk : dw, tmp, Patcher.LoadImgs()) == 0) { File.Delete(tmp); return; } }
+        catch { try { File.Delete(tmp); } catch { } throw; }
+        if (!ours) File.Copy(dw, bk, true);
+        File.Delete(dw); File.Move(tmp, dw);
+        File.WriteAllText(mk, Size(dw).ToString());
+    }
+
+    static void RestoreImages(string dir)
+    {
+        string dw = Path.Combine(dir, BUNDLE2), bk = dw + ".ban_goc", mk = dw + ".viethoa";
+        if (!File.Exists(bk)) return;
+        bool ours = File.Exists(mk) && File.ReadAllText(mk).Trim() == Size(dw).ToString();
+        if (ours) { File.Delete(dw); File.Move(bk, dw); } else File.Delete(bk);  // khong khop: Steam da thay file, sao luu cu vo nghia
+        File.Delete(mk);
     }
 
     public static string Install(string dir)
@@ -109,12 +135,16 @@ static class Core
         string self = Application.ExecutablePath, uninst = Path.Combine(dir, "Go_Viet_Hoa.exe");
         if (!string.Equals(Path.GetFullPath(self), Path.GetFullPath(uninst), StringComparison.OrdinalIgnoreCase))
             try { File.Copy(self, uninst, true); } catch { }
-        return "Đã cài Việt hóa. Vào game, mở Cài đặt (Settings), chọn ngôn ngữ Tiếng Việt.";
+        string note = "";
+        try { PatchImages(dir); }
+        catch (Exception e) { note = " (Chưa vá được ảnh nhãn độ khó, vòng giờ: " + e.Message + ")"; }
+        return "Đã cài Việt hóa. Vào game, mở Cài đặt (Settings), chọn ngôn ngữ Tiếng Việt." + note;
     }
 
     public static string Uninstall(string dir)
     {
         EnsureGameClosed();
+        try { RestoreImages(dir); } catch { }
         string dw = Target(dir), bk = dw + ".ban_goc";
         var st = Check(dir);
         if (st == State.Original) return "Game đang là bản gốc rồi.";

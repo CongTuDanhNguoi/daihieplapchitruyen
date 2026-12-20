@@ -20,10 +20,196 @@ static class Patcher
         return d;
     }
 
+    public sealed class Img { public int W, H; public byte[] Px; }
+
+    // Anh da lat doc (Unity luu hang duoi truoc), RGBA32: ten\0 w(4) h(4) pixel ... (anh.bin.gz, tools/dong_goi_anh.py)
+    public static Dictionary<string, Img> LoadImgs()
+    {
+        var d = new Dictionary<string, Img>();
+        var rs = Core.Res("anh.bin.gz");
+        if (rs == null) return d;
+        byte[] b;
+        using (var z = new GZipStream(rs, CompressionMode.Decompress))
+        using (var ms = new MemoryStream()) { z.CopyTo(ms); b = ms.ToArray(); }
+        int p = 0;
+        while (p < b.Length)
+        {
+            int e = p; while (b[e] != 0) e++;
+            string n = Encoding.UTF8.GetString(b, p, e - p); p = e + 1;
+            int w = LE32(b, p), h = LE32(b, p + 4); p += 8;
+            d[n] = new Img { W = w, H = h, Px = Sub(b, p, w * h * 4) }; p += w * h * 4;
+        }
+        return d;
+    }
+
     // Tra ve so dong da va
     public static int Build(string src, string dst, Dictionary<string, string> vi)
     {
+        int hit = 0;
+        Rewrite(src, dst, sf => { int x = 0; byte[] r = PatchSerialized(sf, vi, ref x); hit += x; return r; });
+        if (hit == 0) { File.Delete(dst); throw new UserError("Không thấy bảng chữ LocData trong file này, nên không vá được."); }
+        return hit;
+    }
+
+    // Thay diem anh cua cac Texture2D theo ten. File anh giai nen ra ~1,6 GB nen khong nap het: chi giai nen, sua, nen lai cac khoi LZ4
+    // chua anh; khoi con lai giu nguyen tung byte. Kich thuoc object khong doi nen offset node/object khong doi. Tra ve so texture da va;
+    // 0 (khong ghi dst) neu file khong co texture khop.
+    public static int BuildTex(string src, string dst, Dictionary<string, Img> imgs)
+    {
         byte[] f = File.ReadAllBytes(src);
+        bool gz = f.Length > 2 && f[0] == 0x1f && f[1] == 0x8b;
+        if (gz)
+            using (var z = new GZipStream(new MemoryStream(f), CompressionMode.Decompress))
+            using (var ms = new MemoryStream(f.Length * 2)) { z.CopyTo(ms); f = ms.ToArray(); }
+        if (f.Length < 64 || Encoding.ASCII.GetString(f, 0, 7) != "UnityFS") return 0;
+        int p = 8;
+        uint ver = BE32(f, p); p += 4;
+        int hs = p;
+        while (f[p++] != 0) { }
+        while (f[p++] != 0) { }
+        byte[] hdrStr = Sub(f, hs, p - hs);
+        p += 8;
+        int cs = (int)BE32(f, p), us = (int)BE32(f, p + 4); uint flags = BE32(f, p + 8); p += 12;
+        if (ver >= 7) p = (p + 15) & ~15;
+        bool tail = (flags & 0x80) != 0;
+        byte[] info = Unpack((int)(flags & 0x3F), f, tail ? f.Length - cs : p, cs, us);
+        int dataPos = tail ? p : p + cs;
+
+        byte[] hash = Sub(info, 0, 16);
+        int nb = (int)BE32(info, 16), q = 20;
+        var bu = new int[nb]; var bc = new int[nb]; var bf = new int[nb];
+        var ustart = new long[nb + 1]; var cstart = new long[nb];
+        long cp = dataPos;
+        for (int i = 0; i < nb; i++)
+        {
+            bu[i] = (int)BE32(info, q); bc[i] = (int)BE32(info, q + 4); bf[i] = (info[q + 8] << 8) | info[q + 9]; q += 10;
+            ustart[i + 1] = ustart[i] + bu[i]; cstart[i] = cp; cp += bc[i];
+        }
+        int nodesAt = q;
+        int nn = (int)BE32(info, q); q += 4;
+        var no = new long[nn]; var ns = new long[nn]; var nf = new uint[nn]; var np = new string[nn];
+        for (int i = 0; i < nn; i++)
+        {
+            no[i] = BE64(info, q); ns[i] = BE64(info, q + 8); nf[i] = BE32(info, q + 16); q += 20;
+            int e0 = q; while (info[q] != 0) q++;
+            np[i] = Encoding.UTF8.GetString(info, e0, q - e0); q++;
+        }
+
+        var dirty = new SortedDictionary<int, byte[]>();
+        Func<long, int> blockOf = off => { int lo = 0, hi = nb - 1; while (lo < hi) { int m = (lo + hi + 1) / 2; if (ustart[m] <= off) lo = m; else hi = m - 1; } return lo; };
+        Func<int, byte[]> dec = b => { byte[] d; return dirty.TryGetValue(b, out d) ? d : Unpack(bf[b] & 0x3F, f, (int)cstart[b], bc[b], bu[b]); };
+        Func<long, int, byte[]> read = (off, len) =>
+        {
+            var r = new byte[len];
+            for (int got = 0; got < len; )
+            {
+                int b = blockOf(off + got); byte[] d = dec(b);
+                int at = (int)(off + got - ustart[b]), n = Math.Min(len - got, bu[b] - at);
+                Buffer.BlockCopy(d, at, r, got, n); got += n;
+            }
+            return r;
+        };
+        Action<long, byte[]> write = (off, src2) =>
+        {
+            for (int done = 0; done < src2.Length; )
+            {
+                int b = blockOf(off + done);
+                byte[] d = dirty.ContainsKey(b) ? dirty[b] : Unpack(bf[b] & 0x3F, f, (int)cstart[b], bc[b], bu[b]);
+                int at = (int)(off + done - ustart[b]), n = Math.Min(src2.Length - done, bu[b] - at);
+                Buffer.BlockCopy(src2, done, d, at, n); done += n;
+                dirty[b] = d;
+            }
+        };
+
+        int hit = 0;
+        for (int k = 0; k < nn; k++)
+        {
+            if ((nf[k] & 4) == 0) continue;
+            byte[] h0 = read(no[k], 64);
+            if (BE32(h0, 8) != 22 || h0[16] != 0) continue;
+            long dataOff = BE64(h0, 32);
+            if (dataOff < 64 || dataOff > 256L * 1024 * 1024) continue;
+            byte[] head = read(no[k], (int)dataOff);
+            int[] cls; int oc, tab;
+            int tc = ParseTab(head, out cls, out oc, out tab, out dataOff);
+            for (int i = 0; i < oc; i++)
+            {
+                int e = tab + 24 * i, ti = LE32(head, e + 20);
+                if (ti < 0 || ti >= tc || cls[ti] != 28) continue;
+                long a = no[k] + dataOff + LE64(head, e + 8); int sz = LE32(head, e + 16);
+                if (sz < 64) continue;
+                byte[] obj = read(a, sz);
+                int nl = LE32(obj, 0);
+                if (nl < 1 || nl > 64) continue;
+                Img im;
+                if (!imgs.TryGetValue(Encoding.ASCII.GetString(obj, 4, nl), out im)) continue;
+                int ne = 4 + ((nl + 3) & ~3), px = im.Px.Length;
+                // sau ten: fallback format(4) + 2 bool (canh 4) roi width, height, completeImageSize
+                if (LE32(obj, ne + 8) != im.W || LE32(obj, ne + 12) != im.H || LE32(obj, ne + 16) != px) continue;
+                for (int z = ne + 20; z + 4 <= sz; z++)
+                {
+                    if (LE32(obj, z) != px) continue;
+                    // anh nhung trong object: [do dai][diem anh][StreamData rong]
+                    if (z + 4 + px <= sz && sz - (z + 4 + px) <= 64) { write(a + z + 4, im.Px); hit++; break; }
+                    // anh nam trong file .resS cung bundle: [do dai = 0][StreamData: offset(8) size(4) duong dan(chuoi)]
+                    if (z < 12 || LE32(obj, z - 12) != 0 || z + 8 > sz) continue;
+                    int pl = LE32(obj, z + 4);
+                    if (pl < 1 || pl > 260 || z + 8 + pl > sz) continue;
+                    string path = Encoding.UTF8.GetString(obj, z + 8, pl);
+                    long off = LE64(obj, z - 8); int rn = -1;
+                    for (int m = 0; m < nn; m++) if (np[m].Length > 0 && path.EndsWith(np[m], StringComparison.Ordinal)) { rn = m; break; }
+                    if (rn < 0 || off < 0 || off + px > ns[rn]) continue;
+                    write(no[rn] + off, im.Px); hit++; break;
+                }
+            }
+        }
+        if (hit == 0) return 0;
+
+        var enc = new Dictionary<int, byte[]>(); var ht = new int[1 << 14];
+        foreach (var kv in dirty)
+        {
+            var t = new byte[bu[kv.Key] + bu[kv.Key] / 255 + 64];
+            int cl = Lz4Enc(kv.Value, 0, bu[kv.Key], t, ht);
+            bool c = cl < bu[kv.Key];
+            enc[kv.Key] = c ? Sub(t, 0, cl) : kv.Value;
+            bc[kv.Key] = enc[kv.Key].Length; bf[kv.Key] = (bf[kv.Key] & ~0x3F) | (c ? 3 : 0);
+        }
+        var inf = new MemoryStream();
+        inf.Write(hash, 0, 16); W32(inf, nb);
+        long csum = 0;
+        for (int i = 0; i < nb; i++) { W32(inf, bu[i]); W32(inf, bc[i]); inf.WriteByte((byte)(bf[i] >> 8)); inf.WriteByte((byte)bf[i]); csum += bc[i]; }
+        inf.Write(info, nodesAt, info.Length - nodesAt);
+        byte[] ib = inf.ToArray();
+        var ic = new byte[ib.Length + ib.Length / 255 + 64];
+        int icl = Lz4Enc(ib, 0, ib.Length, ic, ht);
+
+        using (var raw = new FileStream(dst, FileMode.Create, FileAccess.Write))
+        using (Stream o = gz ? (Stream)new GZipStream(raw, CompressionMode.Compress) : raw)
+        {
+            var h = new MemoryStream();
+            h.Write(Encoding.ASCII.GetBytes("UnityFS\0"), 0, 8); W32(h, (int)ver); h.Write(hdrStr, 0, hdrStr.Length);
+            int hdrEnd = (int)h.Length + 8 + 12;
+            int infoAt = ver >= 7 ? (hdrEnd + 15) & ~15 : hdrEnd;
+            W64(h, (long)infoAt + icl + csum); W32(h, icl); W32(h, ib.Length); W32(h, (int)(flags & ~0x80u));
+            while (h.Length < infoAt) h.WriteByte(0);
+            h.WriteTo(o);
+            o.Write(ic, 0, icl);
+            for (int i = 0; i < nb; i++)
+            {
+                byte[] d; if (enc.TryGetValue(i, out d)) o.Write(d, 0, d.Length); else o.Write(f, (int)cstart[i], bc[i]);
+            }
+        }
+        return hit;
+    }
+
+    // Doc UnityFS (co the boc gzip), cho moi node SerializedFile goi patch, ghi lai UnityFS (LZ4, bang thong tin o dau file; boc gzip neu nguon boc gzip)
+    static void Rewrite(string src, string dst, Func<byte[], byte[]> patch)
+    {
+        byte[] f = File.ReadAllBytes(src);
+        bool gz = f.Length > 2 && f[0] == 0x1f && f[1] == 0x8b;
+        if (gz)
+            using (var z = new GZipStream(new MemoryStream(f), CompressionMode.Decompress))
+            using (var ms = new MemoryStream(f.Length * 2)) { z.CopyTo(ms); f = ms.ToArray(); }
         if (f.Length < 64 || Encoding.ASCII.GetString(f, 0, 7) != "UnityFS") throw new UserError("File chữ của game không đúng định dạng Unity bundle.");
         int p = 8;
         uint ver = BE32(f, p); p += 4;
@@ -34,9 +220,10 @@ static class Patcher
         long total = BE64(f, p); p += 8;
         int cs = (int)BE32(f, p), us = (int)BE32(f, p + 4); uint flags = BE32(f, p + 8); p += 12;
         if (ver >= 7) p = (p + 15) & ~15;
-        if ((flags & 0x80) != 0) throw new UserError("Bundle kiểu khối thông tin ở cuối file, bộ cài chưa hỗ trợ.");
-        byte[] info = Unpack((int)(flags & 0x3F), f, p, cs, us);
-        int dataPos = p + cs;
+        // Co 0x80: bang thong tin nam cuoi file (UnityPy va vai cong cu khac luu kieu nay); ban ra luon dat bang o dau file.
+        bool tail = (flags & 0x80) != 0;
+        byte[] info = Unpack((int)(flags & 0x3F), f, tail ? f.Length - cs : p, cs, us);
+        int dataPos = tail ? p : p + cs;
 
         int q = 0;
         byte[] hash = Sub(info, 0, 16); q = 16;
@@ -63,17 +250,15 @@ static class Patcher
         }
         f = null;
 
-        int hit = 0;
         var outData = new MemoryStream((int)sum + (1 << 20));
         for (int i = 0; i < nn; i++)
         {
             byte[] node = Sub(data, (int)no[i], (int)ns[i]);
-            if ((nf[i] & 4) != 0) node = PatchSerialized(node, vi, ref hit);
+            if ((nf[i] & 4) != 0) node = patch(node);
             no[i] = outData.Length; ns[i] = node.Length;
             outData.Write(node, 0, node.Length);
         }
         data = null;
-        if (hit == 0) throw new UserError("Không thấy bảng chữ LocData trong file này, nên không vá được.");
 
         // Nen lai tung khoi 128KB bang LZ4
         byte[] nd = outData.GetBuffer(); int ndLen = (int)outData.Length;
@@ -102,35 +287,32 @@ static class Patcher
         var ic = new byte[ib.Length + ib.Length / 255 + 64];
         int icl = Lz4Enc(ib, 0, ib.Length, ic, ht);
 
-        using (var o = new FileStream(dst, FileMode.Create, FileAccess.Write))
+        using (var raw = new FileStream(dst, FileMode.Create, FileAccess.Write))
+        using (Stream o = gz ? (Stream)new GZipStream(raw, CompressionMode.Compress) : raw)
         {
             var h = new MemoryStream();
             h.Write(Encoding.ASCII.GetBytes("UnityFS\0"), 0, 8); W32(h, (int)ver); h.Write(hdrStr, 0, hdrStr.Length);
             int hdrEnd = (int)h.Length + 8 + 12;
             int infoAt = ver >= 7 ? (hdrEnd + 15) & ~15 : hdrEnd;
-            W64(h, (long)infoAt + icl + blocks.Length); W32(h, icl); W32(h, ib.Length); W32(h, (int)flags);
+            W64(h, (long)infoAt + icl + blocks.Length); W32(h, icl); W32(h, ib.Length); W32(h, (int)(flags & ~0x80u));
             while (h.Length < infoAt) h.WriteByte(0);
             h.WriteTo(o);
             o.Write(ic, 0, icl);
             blocks.WriteTo(o);
         }
-        return hit;
     }
 
     // ---- SerializedFile v22 ----
-    static byte[] PatchSerialized(byte[] sf, Dictionary<string, string> vi, ref int hit)
+    // Bang kieu + bang object cua SerializedFile v22. Tra ve so kieu; tab = vi tri bang object (moi muc 24 byte)
+    static int ParseTab(byte[] sf, out int[] cls, out int oc, out int tab, out long dataOff)
     {
-        if (sf.Length < 64) return sf;
-        uint ver = BE32(sf, 8);
-        if (ver != 22) throw new UserError("Bản game này dùng định dạng dữ liệu Unity khác (SerializedFile " + ver + "), bộ cài chưa hỗ trợ.");
-        if (sf[16] != 0) throw new UserError("Dữ liệu Unity kiểu big-endian, bộ cài chưa hỗ trợ.");
-        long dataOff = BE64(sf, 32);
+        dataOff = BE64(sf, 32);
         int p = 48;
         while (sf[p++] != 0) { }
         p += 4;
         bool tt = sf[p++] != 0;
         int tc = LE32(sf, p); p += 4;
-        var cls = new int[tc];
+        cls = new int[tc];
         for (int i = 0; i < tc; i++)
         {
             cls[i] = LE32(sf, p); p += 3 + 4;  // classID, isStripped, scriptTypeIndex
@@ -142,10 +324,21 @@ static class Patcher
                 p += 4 + 4 * LE32(sf, p);
             }
         }
-        int oc = LE32(sf, p); p += 4;
+        oc = LE32(sf, p); p += 4;
         p = (p + 3) & ~3;
-        int tab = p;
+        tab = p;
         if (oc < 0 || tab + 24L * oc > dataOff) throw new UserError("Không đọc được bảng object của bundle.");
+        return tc;
+    }
+
+    static byte[] PatchSerialized(byte[] sf, Dictionary<string, string> vi, ref int hit)
+    {
+        if (sf.Length < 64) return sf;
+        uint ver = BE32(sf, 8);
+        if (ver != 22) throw new UserError("Bản game này dùng định dạng dữ liệu Unity khác (SerializedFile " + ver + "), bộ cài chưa hỗ trợ.");
+        if (sf[16] != 0) throw new UserError("Dữ liệu Unity kiểu big-endian, bộ cài chưa hỗ trợ.");
+        int[] cls; int oc, tab; long dataOff;
+        int tc = ParseTab(sf, out cls, out oc, out tab, out dataOff);
 
         int loc = -1; int absLoc = 0, sizeLoc = 0; long bsLoc = 0;
         for (int i = 0; i < oc; i++)

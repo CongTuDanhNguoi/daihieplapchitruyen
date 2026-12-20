@@ -8,6 +8,7 @@ $py = "$root\.venv\Scripts\python.exe"; $env:PYTHONIOENCODING = 'utf-8'
 $GAME = 'v1.2.0908b75'
 & $py "$root\tools\dich.py" xuat; if ($LASTEXITCODE) { throw 'dich.py xuat failed' }
 & $py "$root\tools\dong_goi.py"; if ($LASTEXITCODE) { throw 'dong_goi.py failed' }
+& $py "$root\tools\dong_goi_anh.py"; if ($LASTEXITCODE) { throw 'dong_goi_anh.py failed' }
 "static class Ver { public const string GAME = `"$GAME`", TAG = `"$Tag`"; }" | Set-Content -Encoding ascii Ver.cs
 
 Add-Type -AssemblyName System.Drawing
@@ -26,6 +27,6 @@ $bw.Write([uint16]1); $bw.Write([uint16]32); $bw.Write([uint32]$png.Length); $bw
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 /out:$Out /win32icon:app.ico `
   /r:System.Windows.Forms.dll /r:System.Drawing.dll `
-  /resource:bg.png,bg.png /resource:qr.png,qr.png /resource:vi.bin.gz,vi.bin.gz VietHoa.cs Patcher.cs Ui.cs Ver.cs
+  /resource:bg.png,bg.png /resource:qr.png,qr.png /resource:vi.bin.gz,vi.bin.gz /resource:anh.bin.gz,anh.bin.gz VietHoa.cs Patcher.cs Ui.cs Ver.cs
 if ($LASTEXITCODE) { throw 'csc failed' }
 Get-Item $Out | Select Name, Length

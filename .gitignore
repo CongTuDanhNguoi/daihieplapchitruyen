@@ -9,5 +9,6 @@ data/*.log
 data/agy_test.*
 installer/*.exe
 installer/vi.bin.gz
+installer/anh.bin.gz
 installer/app.ico
 installer/Ver.cs
