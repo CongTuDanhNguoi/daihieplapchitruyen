@@ -325,7 +325,7 @@ class MainForm : Form
         bClose.Click += (s, e) => Close();
 
         bNew = new Btn(Kind.Secondary, G.Ico.Download, "", new Rectangle(S(196), S(10), S(210), S(32))) { Visible = false };
-        bNew.Click += (s, e) => { try { Process.Start(new ProcessStartInfo("https://github.com/" + REPO + "/releases/latest/download/VietHoa_HeroAdventure.exe") { UseShellExecute = true }); } catch { } };
+        bNew.Click += (s, e) => UpdateSelf();
 
         field = new Field(new Rectangle(S(32), S(468), S(562), S(46)));
         field.Box.TextChanged += (s, e) => Refresh2();
@@ -381,6 +381,27 @@ class MainForm : Form
         CheckUpdate();
     }
 
+    string newTag = "", newSha = ""; bool updating;
+    const string DL = "https://github.com/" + REPO + "/releases/latest/download/VietHoa_HeroAdventure.exe";
+
+    // Bam "Co ban moi": tai va thay exe ngay trong cua so, mo ban moi. Loi thi bao va mo trinh duyet de tai tay.
+    void UpdateSelf()
+    {
+        if (updating) return;
+        updating = true; bNew.Text = "Đang tải 0%"; bNew.Invalidate();
+        new Thread(() =>
+        {
+            string err = Core.SelfUpdate(DL, newSha, pc => BeginInvoke((Action)(() => { bNew.Text = "Đang tải " + pc + "%"; bNew.Invalidate(); })));
+            BeginInvoke((Action)(() =>
+            {
+                if (err == null) { Application.Exit(); return; }
+                updating = false; bNew.Text = "Có bản mới " + newTag; bNew.Invalidate();
+                status.Set(St.Err, err + " Mở trang tải để tải tay.");
+                try { Process.Start(new ProcessStartInfo(DL) { UseShellExecute = true }); } catch { }
+            }));
+        }) { IsBackground = true }.Start();
+    }
+
     // Hoi GitHub ban Release moi nhat. Offline, loi mang hay bi gioi han luot goi thi im lang bo qua, khong bao loi.
     void CheckUpdate()
     {
@@ -396,6 +417,8 @@ class MainForm : Form
                 var m = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
                 if (!m.Success || !Newer(m.Groups[1].Value, Ver.TAG)) return;
                 string tag = m.Groups[1].Value;
+                var dg = Regex.Match(json, "\"digest\"\\s*:\\s*\"sha256:([0-9a-fA-F]{64})\"");
+                newTag = tag; newSha = dg.Success ? dg.Groups[1].Value : "";
                 BeginInvoke((Action)(() => { bNew.Text = "Có bản mới " + tag; bNew.Visible = !donate; bNew.Invalidate(); }));
             }
             catch { }

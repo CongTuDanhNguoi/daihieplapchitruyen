@@ -31,6 +31,19 @@ static class Prog
             }
             catch (Exception e) { Console.WriteLine("LOI: " + e.Message); return 1; }
         }
+        if (args.Length >= 2 && args[0] == "/selfupdate")  // chi de thu: /selfupdate <url> [sha256]: tai ban moi, doi exe, mo ban moi
+        {
+            AttachConsole(-1);
+            string err = Core.SelfUpdate(args[1], args.Length > 2 ? args[2] : null, null);
+            Console.WriteLine(err ?? "XONG");
+            return err == null ? 0 : 1;
+        }
+        // Ban cu (.old) sau khi tu cap nhat: ban cu con thoat cham nen thu xoa vai lan
+        new Thread(() =>
+        {
+            string old = Application.ExecutablePath + ".old";
+            for (int i = 0; i < 10 && File.Exists(old); i++) { try { File.Delete(old); } catch { Thread.Sleep(1000); } }
+        }) { IsBackground = true }.Start();
         try { SetProcessDPIAware(); } catch { }
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
@@ -158,6 +171,49 @@ static class Core
         File.Move(bk, dw);
         File.Delete(dw + ".viethoa");
         return "Đã gỡ Việt hóa, game về bản gốc.";
+    }
+
+    // Tai ban moi, doi ten exe dang chay thanh .old (Windows cho doi ten file dang chay), chep ban moi vao cho cu, mo no.
+    // Tra ve null neu xong (nguoi goi thoat ngay), con lai la thong bao loi; loi thi exe cu van nguyen.
+    // sha (neu co) la SHA-256 cua file tren GitHub, de kiem tra file tai ve.
+    public static string SelfUpdate(string url, string sha, Action<int> progress)
+    {
+        string self = Application.ExecutablePath, tmp = Path.Combine(Path.GetTempPath(), "VietHoa_HeroAdventure_moi.exe"), old = self + ".old";
+        try
+        {
+            System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
+            var rq = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
+            rq.UserAgent = "VietHoa-HeroAdventure"; rq.Timeout = 20000; rq.ReadWriteTimeout = 20000;
+            using (var r = rq.GetResponse()) using (var s = r.GetResponseStream()) using (var o = File.Create(tmp))
+            {
+                long total = r.ContentLength, got = 0; var buf = new byte[65536]; int n, last = -1;
+                while ((n = s.Read(buf, 0, buf.Length)) > 0)
+                {
+                    o.Write(buf, 0, n); got += n;
+                    int pc = total > 0 ? (int)(got * 100 / total) : 0;
+                    if (progress != null && pc != last) { last = pc; progress(pc); }
+                }
+            }
+            byte[] b = File.ReadAllBytes(tmp);
+            if (b.Length < 1000000 || b[0] != 'M' || b[1] != 'Z') throw new UserError("file tải về không đúng");
+            if (!string.IsNullOrEmpty(sha))
+            {
+                string h = BitConverter.ToString(System.Security.Cryptography.SHA256.Create().ComputeHash(b)).Replace("-", "").ToLowerInvariant();
+                if (h != sha.ToLowerInvariant()) throw new UserError("file tải về không khớp mã kiểm tra");
+            }
+        }
+        catch (Exception e) { try { File.Delete(tmp); } catch { } return "Không tải được bản mới: " + e.Message + "."; }
+        try
+        {
+            if (File.Exists(old)) File.Delete(old);
+            File.Move(self, old);
+            try { File.Copy(tmp, self); }
+            catch { try { File.Delete(self); } catch { } File.Move(old, self); throw; }
+            try { File.Delete(tmp); } catch { }
+            Process.Start(new ProcessStartInfo(self) { UseShellExecute = false });
+        }
+        catch (Exception e) { return "Không thay được file bộ cài: " + e.Message + "."; }
+        return null;
     }
 
     static void Extract(string res, string to)
