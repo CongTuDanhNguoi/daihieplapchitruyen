@@ -25,8 +25,10 @@ $bw.Write([byte]0); $bw.Write([byte]0); $bw.Write([byte]0); $bw.Write([byte]0)
 $bw.Write([uint16]1); $bw.Write([uint16]32); $bw.Write([uint32]$png.Length); $bw.Write([uint32]22); $bw.Write($png); $bw.Close()
 
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+# Nut Mo khoa thanh tuu: chi co khi co installer\mokhoa\*.save (file save mau, khong dua len git); thieu thi nut an
+$mk = @(Get-ChildItem "$PSScriptRoot\mokhoa\*.save" -ErrorAction SilentlyContinue | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" })
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 /out:$Out /win32icon:app.ico `
   /r:System.Windows.Forms.dll /r:System.Drawing.dll `
-  /resource:bg.png,bg.png /resource:qr.png,qr.png /resource:vi.bin.gz,vi.bin.gz /resource:anh.bin.gz,anh.bin.gz VietHoa.cs Patcher.cs Ui.cs Ver.cs
+  /resource:bg.png,bg.png /resource:qr.png,qr.png /resource:vi.bin.gz,vi.bin.gz /resource:anh.bin.gz,anh.bin.gz @mk VietHoa.cs Patcher.cs Ui.cs Ver.cs
 if ($LASTEXITCODE) { throw 'csc failed' }
 Get-Item $Out | Select Name, Length

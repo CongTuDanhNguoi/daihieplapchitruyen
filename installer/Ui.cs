@@ -296,7 +296,7 @@ class MainForm : Form
     Bitmap artCache, donateLayer;
     Image qr = Image.FromStream(Core.Res("qr.png"));
     Field field; StatusLine status;
-    Btn bBrowse, bMain, bUninst, bDonate, bMin, bClose, bCopy, bBack, bNew;
+    Btn bBrowse, bMain, bUninst, bUnlock, bDonate, bMin, bClose, bCopy, bBack, bNew;
     const string REPO = "CongTuDanhNguoi/daihieplapchitruyen";
     Control[] mainCtl, donateCtl;
     readonly System.Windows.Forms.Timer anim = new System.Windows.Forms.Timer { Interval = 16 }, fadeTm = new System.Windows.Forms.Timer { Interval = 15 };
@@ -335,6 +335,8 @@ class MainForm : Form
 
         bDonate = new Btn(Kind.Ghost, G.Ico.Heart, "Ủng hộ", new Rectangle(S(32), S(570), S(136), S(46)));
         bDonate.Click += (s, e) => ShowDonate(true);
+        bUnlock = new Btn(Kind.Secondary, G.Ico.Check, "Mở khóa thành tựu", new Rectangle(S(180), S(570), S(228), S(46))) { Visible = Core.HasUnlock };
+        bUnlock.Click += (s, e) => Unlock();
         bUninst = new Btn(Kind.Secondary, G.Ico.Undo, "Gỡ Việt hóa", new Rectangle(S(420), S(570), S(150), S(46)));
         bUninst.Click += (s, e) => Run(false);
         bMain = new Btn(Kind.Primary, G.Ico.Download, "Cài Việt hóa", new Rectangle(S(580), S(570), S(148), S(46)));
@@ -348,7 +350,7 @@ class MainForm : Form
         mainCtl = new Control[] { field, bBrowse, status, bDonate, bUninst, bMain };
         donateCtl = new Control[] { bCopy, bBack };
         foreach (var c in donateCtl) c.Visible = false;
-        Controls.AddRange(new Control[] { bMin, bClose, bNew, field, bBrowse, status, bDonate, bUninst, bMain, bCopy, bBack });
+        Controls.AddRange(new Control[] { bMin, bClose, bNew, field, bBrowse, status, bDonate, bUnlock, bUninst, bMain, bCopy, bBack });
         AcceptButton = bMain;
         ActiveControl = bMain;
 
@@ -604,6 +606,7 @@ class MainForm : Form
         if (busy && on) return;
         donate = on;
         foreach (var c in mainCtl) c.Visible = !on;
+        bUnlock.Visible = !on && Core.HasUnlock;
         bNew.Visible = !on && bNew.Text.Length > 0;
         foreach (var c in donateCtl) c.Visible = false;
         if (on)
@@ -654,12 +657,20 @@ class MainForm : Form
         }
     }
 
+    void Unlock()
+    {
+        if (MessageBox.Show(this, "Mở khóa toàn bộ thành tựu và đồ giám?\n\nBộ cài thay 2 file save Global (GameGlobal, IllustratedHandbook) bằng bản đã mở khóa. File cũ của bạn được giữ lại với đuôi .truoc_mokhoa. Nhớ tắt game trước.", "Mở khóa thành tựu", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+        try { status.Set(St.Ok, Core.Unlock()); }
+        catch (UserError e) { status.Set(St.Err, e.Message); }
+        catch (Exception e) { status.Set(St.Err, "Không mở khóa được: " + e.Message); }
+    }
+
     void Run(bool install)
     {
         if (!install && MessageBox.Show(this, "Gỡ Việt hóa và đưa game về bản gốc?", "Gỡ Việt hóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         string dir = Dir;
         busy = true;
-        foreach (var b in new[] { bMain, bUninst, bBrowse }) b.Enabled = false;
+        foreach (var b in new[] { bMain, bUninst, bBrowse, bUnlock }) b.Enabled = false;
         field.Box.ReadOnly = true;
         status.Set(St.Busy, install ? "Đang vá dữ liệu chữ của game, chờ chừng một phút…" : "Đang trả game về bản gốc…");
         field.Busy = true; anim.Start();
@@ -674,7 +685,7 @@ class MainForm : Form
             BeginInvoke((Action)(() =>
             {
                 busy = false; anim.Stop(); field.Busy = false; field.Invalidate();
-                field.Box.ReadOnly = false; bBrowse.Enabled = true;
+                field.Box.ReadOnly = false; bBrowse.Enabled = true; bUnlock.Enabled = true;
                 Refresh2();
                 if (err == null) Core.SaveDir(dir);
                 if (err != null) status.Set(St.Err, err);

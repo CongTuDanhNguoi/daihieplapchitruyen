@@ -31,6 +31,12 @@ static class Prog
             }
             catch (Exception e) { Console.WriteLine("LOI: " + e.Message); return 1; }
         }
+        if (args.Length == 2 && args[0] == "/unlock")  // chi de thu
+        {
+            AttachConsole(-1);
+            try { Console.WriteLine(Core.Unlock(args[1])); return 0; }
+            catch (Exception e) { Console.WriteLine("LOI: " + e.Message); return 1; }
+        }
         if (args.Length >= 2 && args[0] == "/selfupdate")  // chi de thu: /selfupdate <url> [sha256]: tai ban moi, doi exe, mo ban moi
         {
             AttachConsole(-1);
@@ -100,7 +106,32 @@ static class Core
             throw new UserError("Tắt game rồi bấm lại nhé.");
     }
 
-    const string BUNDLE2 = @"Wulin_Data\StreamingAssets\aa\StandaloneWindows64\defaultlocalgroup_assets_all.bundle";
+    // Mo khoa thanh tuu + do giam: de 2 file save Global (nhung trong exe) vao moi thu muc Global* cua tung tai khoan; file cu luu .truoc_mokhoa (chi lan dau)
+    static readonly string[] UNLOCK = { "SaveObjectGameGlobal.save", "SaveObjectIllustratedHandbook.save" };
+    public static bool HasUnlock { get { foreach (var f in UNLOCK) { using (var s = Res(f)) if (s == null) return false; } return true; } }
+    public static string Unlock(string root = null)  // root chi de thu
+    {
+        EnsureGameClosed();
+        if (root == null) root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), @"AppData\LocalLow\DefaultCompany\Wulin");
+        int n = 0;
+        if (Directory.Exists(root))
+            foreach (var acc in Directory.GetDirectories(root))
+                foreach (var g in Directory.GetDirectories(acc))
+                {
+                    if (!Path.GetFileName(g).StartsWith("Global", StringComparison.OrdinalIgnoreCase)) continue;
+                    foreach (var f in UNLOCK)
+                    {
+                        string dst = Path.Combine(g, f);
+                        if (File.Exists(dst) && !File.Exists(dst + ".truoc_mokhoa")) File.Copy(dst, dst + ".truoc_mokhoa");
+                        using (var s = Res(f)) using (var o = File.Create(dst)) s.CopyTo(o);
+                    }
+                    n++;
+                }
+        if (n == 0) throw new UserError("Chưa thấy thư mục save Global của game. Mở game, vào chơi một lần rồi thoát, sau đó bấm lại.");
+        return "Đã mở khóa thành tựu và đồ giám (" + n + " thư mục save). File cũ giữ lại với đuôi .truoc_mokhoa.";
+    }
+
+    const string BUNDLE2 =@"Wulin_Data\StreamingAssets\aa\StandaloneWindows64\defaultlocalgroup_assets_all.bundle";
 
     // Va anh (nhan do kho, vong gio) trong defaultlocalgroup_assets_all.bundle. Nguon la .ban_goc neu file hien tai dung la ban ta da va
     // (dau .viethoa ghi kich thuoc), con lai (chua va, hoac Steam vua doi file) lay chinh file hien tai. Khong thay texture nao thi bo qua.
